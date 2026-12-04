@@ -12,16 +12,6 @@ import Toast, { type ToastState } from './Toast';
 import { bindSound, isMuted, setMuted, sfx } from '../../lib/sound';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuItem,
-} from '@/components/ui/dropdown-menu';
 
 interface Props {
   games: GameView[];
@@ -60,18 +50,9 @@ export default function Studio({ games: seedGames }: Props) {
   const [downloading, setDownloading] = useState(false);
   const [viewMode, setViewMode] = useState<'gallery' | 'grid'>('grid');
   const [fixing, setFixing] = useState(false);
-  // Print fit (modo de impresión):
-  //   fill    = NORMAL: llena el slot recortando lo mínimo (con marcas de corte).
-  //   stretch = ESTIRADO: llena deformando (sin recorte; rostros se alargan).
-  //   poster  = POSTER LIMPIO: llena recortando, SIN marcas ni labels.
-  //   art     = ARTE COMPLETO: arte entero sobre blanco (sin recorte).
-  //   smart   = INTELIGENTE: estira <5% imperceptible, recorta minimo, sin bandas.
-  const [printFit, setPrintFit] = useState<'fill' | 'contain' | 'stretch' | 'poster' | 'art' | 'smart'>('fill');
-  const FIT_LABEL: Record<string, string> = { fill: 'NORMAL', contain: 'AJUSTAR', stretch: 'ESTIRADO', poster: 'POSTER', art: 'ARTE', smart: 'INTELIGENTE' };
-  // Llavero físico: 'old' = 28x47 (PS2/PS3/Xbox), 'new' = 32x46 (PS4/PS5/Switch).
-  // 'std' es legacy (mismo tamaño que new) y ya no se ofrece en el dropdown.
-  const [printSize, setPrintSize] = useState<'std' | 'new' | 'old' | 'auto'>('auto');
-  const SIZE_LABEL: Record<string, string> = { auto: 'AUTO', std: '32×46', new: '32×46', old: '28×47' };
+  // La impresión es siempre AUTO: separa por consola y aplica la medida/fit
+  // correcto (Viejo 28x47 para PS2/PS3/Xbox, Moderno 32x46 para PS4/PS5/Switch).
+  // No hay dropdown: ya sabemos qué portada va a qué llavero.
   // Local front overrides after a Cover Fixer apply (cache-busted URL per id).
   const [fronts, setFronts] = useState<Record<string, string>>({});
   const [backs, setBacks] = useState<Record<string, string>>({});
@@ -163,7 +144,7 @@ export default function Studio({ games: seedGames }: Props) {
       const r = await fetch('/api/print', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ids: [...picked], fit: printFit, size: printSize }),
+        body: JSON.stringify({ ids: [...picked], fit: 'smart', size: 'auto' }),
       });
       const d = await r.json();
       if (d.ok && d.file && win) win.location.href = d.file + '?t=' + Date.now();
@@ -349,50 +330,19 @@ export default function Studio({ games: seedGames }: Props) {
           >
             {downloading ? 'DESCARGANDO…' : `DESCARGAR${pickedCount > 0 ? ` (${pickedCount})` : ''}`}
           </button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className="cs-print"
-                disabled={pickedCount === 0 || printing}
-                title={pickedCount === 0 ? 'Seleccioná al menos un juego' : 'Elegí opciones y generá la hoja 1:1'}
-              >
-                {printing ? 'GENERANDO…' : `IMPRIMIR ${pickedCount > 0 ? `(${pickedCount})` : ''}`}
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="cs-menu">
-              <DropdownMenuLabel>Llavero</DropdownMenuLabel>
-              <DropdownMenuRadioGroup
-                value={printSize}
-                onValueChange={(v) => setPrintSize(v as 'std' | 'new' | 'old' | 'auto')}
-              >
-                <DropdownMenuRadioItem value="auto">AUTO · separa por consola (recomendado)</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="old">Viejo · 28×47 mm (PS2/PS3/Xbox)</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="new">Moderno · 32×46 mm (PS4/PS5/Switch)</DropdownMenuRadioItem>
-              </DropdownMenuRadioGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuLabel>Modo de impresión{printSize === 'auto' ? ' · AUTO decide solo' : ''}</DropdownMenuLabel>
-              <DropdownMenuRadioGroup
-                value={printSize === 'auto' ? 'auto-mode' : printFit}
-                onValueChange={(v) => setPrintFit(v as 'fill' | 'contain' | 'stretch' | 'poster' | 'art' | 'smart')}
-              >
-                <DropdownMenuRadioItem value="smart" disabled={printSize === 'auto'}>Inteligente · sin bandas, casi sin recorte</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="fill" disabled={printSize === 'auto'}>Normal · llena, recorta mínimo</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="contain" disabled={printSize === 'auto'}>Ajustar · arte completo en color</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="stretch" disabled={printSize === 'auto'}>Estirado · llena deformando</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="poster" disabled={printSize === 'auto'}>Poster limpio · sin labels</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="art" disabled={printSize === 'auto'}>Arte completo · sin recorte (blanco)</DropdownMenuRadioItem>
-              </DropdownMenuRadioGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                className="cs-generate"
-                onSelect={() => doPrint()}
-                disabled={pickedCount === 0 || printing}
-              >
-                ▸ Generar hoja · {printSize === 'auto' ? 'AUTO · por consola' : `${SIZE_LABEL[printSize]} · ${FIT_LABEL[printFit]}`}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <button
+            type="button"
+            className="cs-print"
+            disabled={pickedCount === 0 || printing}
+            onClick={doPrint}
+            title={
+              pickedCount === 0
+                ? 'Seleccioná al menos un juego'
+                : 'Genera la hoja 1:1 (separa solo por consola)'
+            }
+          >
+            {printing ? 'GENERANDO…' : `IMPRIMIR ${pickedCount > 0 ? `(${pickedCount})` : ''}`}
+          </button>
           <Button
             size="icon"
             variant="ghost"
@@ -404,6 +354,11 @@ export default function Studio({ games: seedGames }: Props) {
           </Button>
         </div>
       </div>
+
+      <p className="cs-disclaimer">
+        ▸ Se imprime automático por consola: <b>PS2 · PS3 · Xbox</b> → llavero <b>Viejo 28×47 mm</b>;
+        <b> PS4 · PS5 · Switch · PC</b> → llavero <b>Moderno 32×46 mm</b>. Cada portada va sola a su llavero.
+      </p>
 
       {/* ── OVERLAY: caja PS2 → llavero ─────────────────────────────────── */}
       {selected && (
@@ -611,6 +566,16 @@ export default function Studio({ games: seedGames }: Props) {
         .cs-print:hover:not(:disabled) { background: var(--foreground); color: var(--background); }
         .cs-print:active:not(:disabled) { transform: scale(0.96); }
         .cs-print:disabled { opacity: .35; cursor: not-allowed; }
+
+        .cs-disclaimer {
+          margin: 0;
+          padding: 8px 16px;
+          border-bottom: 1px solid var(--border);
+          font-family: var(--font-ui, 'Geist Pixel', ui-monospace, monospace);
+          font-size: 11px; line-height: 1.5; letter-spacing: .02em;
+          color: var(--muted-foreground, #9a9a9a);
+        }
+        .cs-disclaimer b { color: var(--foreground); font-weight: 600; }
 
         .cs-toggle {
           display: flex; align-items: center;
