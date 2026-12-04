@@ -68,24 +68,24 @@ const DEFAULT_SIZE = 'std';
 
 // Auto-split por consola (modo "auto"): manda cada juego al llavero que mejor le
 // queda segun la prueba fisica del usuario.
-//   - viejo (28x47, ratio 0.596) -> consolas viejas: PS2, PS3, PS1, GC, XBOX360.
-//   - std   (32x46, ratio 0.696) -> PS4, PS5 y modernas: PS4, PS5, SWITCH, PC.
-//   - MOVIE -> std (posters ~0.667 encajan razonable en 0.696).
+//   - std   (32x46, ratio 0.696) -> TODO juego (viejos y modernos). El usuario
+//     comprobo que las caratulas viejas (PS2/PS3/Xbox, arte 0.800) entran MEJOR
+//     en el llavero moderno que en el viejo: slot 0.696 esta mas cerca del arte
+//     que el viejo 0.596, asi que el recorte/estiron es minimo y se ve entera.
+//   - old   (28x47, ratio 0.596) -> solo POSTERS/PELICULAS (MOVIE). El slot alto
+//     y angosto les queda pintado: con SMART la caratula se ve completa.
 // Editar aca si alguna plataforma cambia de llavero.
 const AUTO_SIZE_MAP = {
-  PS2: 'old', PS3: 'old', PS1: 'old', GC: 'old', XBOX360: 'old',
-  PS4: 'std', PS5: 'std', SWITCH: 'std', PC: 'std', MOVIE: 'std',
+  PS2: 'std', PS3: 'std', PS1: 'std', GC: 'std', XBOX360: 'std',
+  PS4: 'std', PS5: 'std', SWITCH: 'std', PC: 'std', MOVIE: 'old',
 };
 const AUTO_ORDER = ['old', 'std', 'new']; // orden de aparicion de las secciones en el PDF
 
 // Fit automatico por seccion en modo "auto": el arte viene en ratio 0.800.
-//   - old (0.596): STRETCH -> llena el slot 28x47 COMPLETO sin recortar en
-//     horizontal; el arte se ve entero (logo/caratula completa) y solo se
-//     estira ~9% en vertical (imperceptible en acrilico). Decidido por el
-//     usuario: NUNCA recortar en horizontal; si sobra alto, se estira.
 //   - std (0.696): cercano al arte -> SMART (sin bandas, recorte minimo).
+//   - old (0.596): posters verticales -> SMART (recorte casi nulo, caratula entera).
 // ⚠️ CONGELADO: std='smart' aprobado por el usuario (PS4/PS5/PC perfectos). NO tocar.
-const AUTO_FIT_MAP = { old: 'stretch', std: 'smart', new: 'smart' };
+const AUTO_FIT_MAP = { old: 'smart', std: 'smart', new: 'smart' };
 
 const GUTTER = 4;      // separacion entre piezas pegadas: cortas sobre la linea (mm)
 const PAGE_MARGIN = 0; // la grilla centrada deja los minimos de la hoja sola
