@@ -2,6 +2,8 @@ export type ViewMode = 'shelf' | 'wall' | 'keychain' | 'print';
 
 export interface GameView {
   id: string;
+  /** 'game' (default) or 'movie' — movies search TMDB instead of SteamGridDB. */
+  kind?: 'game' | 'movie';
   title: string;
   franchise: string;
   platform: string;

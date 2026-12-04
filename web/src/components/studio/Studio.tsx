@@ -57,6 +57,7 @@ export default function Studio({ games: seedGames }: Props) {
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState('');
   const [printing, setPrinting] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [viewMode, setViewMode] = useState<'gallery' | 'grid'>('grid');
   const [fixing, setFixing] = useState(false);
   // Print fit (modo de impresión):
@@ -64,11 +65,12 @@ export default function Studio({ games: seedGames }: Props) {
   //   stretch = ESTIRADO: llena deformando (sin recorte; rostros se alargan).
   //   poster  = POSTER LIMPIO: llena recortando, SIN marcas ni labels.
   //   art     = ARTE COMPLETO: arte entero sobre blanco (sin recorte).
-  const [printFit, setPrintFit] = useState<'fill' | 'stretch' | 'poster' | 'art'>('fill');
-  const FIT_LABEL: Record<string, string> = { fill: 'NORMAL', stretch: 'ESTIRADO', poster: 'POSTER', art: 'ARTE' };
-  // Llavero físico: 'new' = 32x46 (actual), 'old' = 28x47 (anterior).
-  const [printSize, setPrintSize] = useState<'new' | 'old'>('new');
-  const SIZE_LABEL: Record<string, string> = { new: '32×46', old: '28×47' };
+  //   smart   = INTELIGENTE: estira <5% imperceptible, recorta minimo, sin bandas.
+  const [printFit, setPrintFit] = useState<'fill' | 'contain' | 'stretch' | 'poster' | 'art' | 'smart'>('fill');
+  const FIT_LABEL: Record<string, string> = { fill: 'NORMAL', contain: 'AJUSTAR', stretch: 'ESTIRADO', poster: 'POSTER', art: 'ARTE', smart: 'INTELIGENTE' };
+  // Llavero físico: 'std' = 33x45 útil (3.3x4.5 real), 'new' = 32x46, 'old' = 28x47.
+  const [printSize, setPrintSize] = useState<'std' | 'new' | 'old' | 'auto'>('auto');
+  const SIZE_LABEL: Record<string, string> = { auto: 'AUTO', std: '32×46', new: '32×46', old: '28×47' };
   // Local front overrides after a Cover Fixer apply (cache-busted URL per id).
   const [fronts, setFronts] = useState<Record<string, string>>({});
   const [backs, setBacks] = useState<Record<string, string>>({});
@@ -172,6 +174,36 @@ export default function Studio({ games: seedGames }: Props) {
     }
   };
 
+  // Download the RAW cover JPGs (front+back) of the current selection as one ZIP.
+  const doDownload = async () => {
+    if (downloading || picked.size === 0) return;
+    setDownloading(true);
+    sfx.open();
+    try {
+      const ids = [...picked].join(',');
+      const url = `/api/export/download?ids=${encodeURIComponent(ids)}&side=both`;
+      const r = await fetch(url);
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}));
+        throw new Error(d?.error || `error ${r.status}`);
+      }
+      const blob = await r.blob();
+      const href = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = `covers-${Date.now()}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(href);
+      showToast('ok', `Descargando ${picked.size} juego(s)`);
+    } catch (e) {
+      showToast('err', String(e instanceof Error ? e.message : e));
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   // Effective games: apply local front overrides from the Cover Fixer.
   const gamesView = useMemo(
     () => games.map((g) => {
@@ -266,6 +298,17 @@ export default function Studio({ games: seedGames }: Props) {
               aria-label="Buscar juego"
             />
             <span className="cs-count data">{pickedCount}/{printable.length}</span>
+            {pickedCount > 0 && (
+              <button
+                type="button"
+                className="cs-clear"
+                onClick={() => { sfx.close(); setPicked(new Set()); }}
+                title="Deseleccionar todo"
+                aria-label="Limpiar selección"
+              >
+                ×
+              </button>
+            )}
           </div>
           <button
             type="button"
@@ -296,6 +339,15 @@ export default function Studio({ games: seedGames }: Props) {
           >
             {viewMode === 'grid' ? '3D' : 'GRID'}
           </button>
+          <button
+            type="button"
+            className="cs-print"
+            disabled={pickedCount === 0 || downloading}
+            onClick={doDownload}
+            title={pickedCount === 0 ? 'Seleccioná al menos un juego' : 'Descargar las imágenes (frente+reverso) en un ZIP'}
+          >
+            {downloading ? 'DESCARGANDO…' : `DESCARGAR${pickedCount > 0 ? ` (${pickedCount})` : ''}`}
+          </button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
@@ -311,21 +363,25 @@ export default function Studio({ games: seedGames }: Props) {
               <DropdownMenuLabel>Llavero</DropdownMenuLabel>
               <DropdownMenuRadioGroup
                 value={printSize}
-                onValueChange={(v) => setPrintSize(v as 'new' | 'old')}
+                onValueChange={(v) => setPrintSize(v as 'std' | 'new' | 'old' | 'auto')}
               >
-                <DropdownMenuRadioItem value="new">Nuevo · 32×46 mm</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="auto">AUTO · separa por consola (recomendado)</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="std">Nuevo · 32×45 mm</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="new">Medio · 32×46 mm</DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="old">Viejo · 28×47 mm</DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
               <DropdownMenuSeparator />
               <DropdownMenuLabel>Modo de impresión</DropdownMenuLabel>
               <DropdownMenuRadioGroup
                 value={printFit}
-                onValueChange={(v) => setPrintFit(v as 'fill' | 'stretch' | 'poster' | 'art')}
+                onValueChange={(v) => setPrintFit(v as 'fill' | 'contain' | 'stretch' | 'poster' | 'art' | 'smart')}
               >
+                <DropdownMenuRadioItem value="smart">Inteligente · sin bandas, casi sin recorte</DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="fill">Normal · llena, recorta mínimo</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="contain">Ajustar · arte completo en color</DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="stretch">Estirado · llena deformando</DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="poster">Poster limpio · sin labels</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="art">Arte completo · sin recorte</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="art">Arte completo · sin recorte (blanco)</DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem
@@ -525,6 +581,20 @@ export default function Studio({ games: seedGames }: Props) {
           font-size: 12px; color: rgba(255,255,255,0.65);
           white-space: nowrap;
         }
+        .cs-search .cs-clear {
+          display: flex; align-items: center; justify-content: center;
+          width: 30px; align-self: stretch;
+          background: transparent;
+          border: none; border-left: 1px solid var(--border);
+          color: rgba(255,255,255,0.55);
+          font-size: 16px; line-height: 1; cursor: pointer;
+          transition: background .15s ease, color .15s ease, transform .12s ease;
+        }
+        .cs-search .cs-clear:hover { background: var(--foreground); color: var(--background); }
+        .cs-search .cs-clear:active { transform: scale(0.9); }
+        @media (prefers-reduced-motion: reduce) {
+          .cs-search .cs-clear { transition: none; }
+        }
 
         /* Print button — flat, 1px border, Nothing-style */
         .cs-print {
@@ -539,6 +609,7 @@ export default function Studio({ games: seedGames }: Props) {
           transition: background .15s ease, color .15s ease;
         }
         .cs-print:hover:not(:disabled) { background: var(--foreground); color: var(--background); }
+        .cs-print:active:not(:disabled) { transform: scale(0.96); }
         .cs-print:disabled { opacity: .35; cursor: not-allowed; }
 
         .cs-toggle {

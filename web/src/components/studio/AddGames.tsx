@@ -242,6 +242,30 @@ export default function AddGames({ onClose, onAdded, onToast }: Props) {
     }
   };
 
+  // Lista de PELÍCULAS: una por línea, "Título | Año" (año opcional).
+  const addMoviesBulk = async () => {
+    const lines = bulk.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) { onToast('err', 'La lista está vacía'); return; }
+    setBusy(true);
+    try {
+      const r = await fetch('/api/movies/bulk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' },
+        body: bulk,
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'no se pudo procesar la lista');
+      const skipped = d.skipped?.length ? ` · ${d.skipped.length} no encontradas` : '';
+      onToast('ok', `${d.created} películas agregadas${skipped}`);
+      onAdded(d.created);
+      setBulk('');
+    } catch (e: any) {
+      onToast('err', String(e?.message || e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <div className="ag-root" role="dialog" aria-label="Agregar juegos">
       <div className="ag-panel">
@@ -267,24 +291,22 @@ export default function AddGames({ onClose, onAdded, onToast }: Props) {
           </button>
         </div>
 
-        {mode === 'single' && (
-          <div className="ag-kind">
-            <button
-              type="button"
-              className={`ag-kind-tab${kind === 'game' ? ' is-on' : ''}`}
-              onClick={() => { setKind('game'); setSuggestions([]); setTmdbId(null); setOpen(false); }}
-            >
-              JUEGO
-            </button>
-            <button
-              type="button"
-              className={`ag-kind-tab${kind === 'movie' ? ' is-on' : ''}`}
-              onClick={() => { setKind('movie'); setSuggestions([]); setOpen(false); }}
-            >
-              PELÍCULA
-            </button>
-          </div>
-        )}
+        <div className="ag-kind">
+          <button
+            type="button"
+            className={`ag-kind-tab${kind === 'game' ? ' is-on' : ''}`}
+            onClick={() => { setKind('game'); setSuggestions([]); setTmdbId(null); setOpen(false); }}
+          >
+            JUEGO
+          </button>
+          <button
+            type="button"
+            className={`ag-kind-tab${kind === 'movie' ? ' is-on' : ''}`}
+            onClick={() => { setKind('movie'); setSuggestions([]); setOpen(false); }}
+          >
+            PELÍCULA
+          </button>
+        </div>
 
         {mode === 'single' ? (
           <div className="ag-body">
@@ -358,16 +380,31 @@ export default function AddGames({ onClose, onAdded, onToast }: Props) {
         ) : (
           <div className="ag-body">
             <label className="ag-field">
-              <span>UNA LÍNEA POR JUEGO · Título | Plataforma | Año</span>
+              <span>
+                {kind === 'movie'
+                  ? 'UNA PELÍCULA POR LÍNEA · Título | Año (opcional)'
+                  : 'UNA LÍNEA POR JUEGO · Título | Plataforma | Año'}
+              </span>
               <textarea
                 value={bulk}
                 onChange={(e) => setBulk(e.target.value)}
                 rows={9}
-                placeholder={'Silent Hill 3 | PS2 | 2003\nRule of Rose | PS2 | 2006\nKuon | PS2 | 2004'}
+                placeholder={kind === 'movie'
+                  ? 'Inception | 2010\nInterstellar | 2014\nThe Matrix | 1999'
+                  : 'Silent Hill 3 | PS2 | 2003\nRule of Rose | PS2 | 2006\nKuon | PS2 | 2004'}
               />
             </label>
-            <button type="button" className="ag-submit" onClick={addBulk} disabled={busy}>
-              {busy ? 'PROCESANDO…' : 'AGREGAR LISTA Y BUSCAR ARTE'}
+            <button
+              type="button"
+              className="ag-submit"
+              onClick={kind === 'movie' ? addMoviesBulk : addBulk}
+              disabled={busy}
+            >
+              {busy
+                ? 'PROCESANDO…'
+                : kind === 'movie'
+                  ? 'AGREGAR PELÍCULAS Y BUSCAR PÓSTER'
+                  : 'AGREGAR LISTA Y BUSCAR ARTE'}
             </button>
           </div>
         )}

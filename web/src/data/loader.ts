@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
  */
 export interface GameView {
   id: string;
+  kind?: 'game' | 'movie';
   title: string;
   franchise: string;
   platform: string;
@@ -32,6 +33,7 @@ export async function getGames(opts: { includeAlternates?: boolean } = {}): Prom
     const cover = d.cover ?? {};
     return {
       id: d.id,
+      kind: d.kind,
       title: d.title,
       franchise: d.franchise,
       platform: d.platform,

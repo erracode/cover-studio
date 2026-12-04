@@ -407,7 +407,7 @@ function coverFixer() {
         const { query } = await readJson(req);
         const q = String(query || '').trim();
         if (!q) { res.end(JSON.stringify({ ok: false, error: 'query required' })); return; }
-        // Idioma principal es-ES; si viene vacío, reintenta en-US.
+        // Títulos y pósters en INGLÉS (el usuario prefiere inglés).
         const doSearch = async (/** @type {string} */ language) => {
           const url = `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(q)}&language=${language}&api_key=${encodeURIComponent(key)}`;
           const r = await fetch(url);
@@ -415,8 +415,7 @@ function coverFixer() {
           return Array.isArray(payload?.results) ? payload.results : [];
         };
         try {
-          let raw = await doSearch('es-ES');
-          if (!raw.length) raw = await doSearch('en-US');
+          let raw = await doSearch('en-US');
           const results = raw.slice(0, 12).map((/** @type {any} */ m) => ({
             id: m.id,
             title: m.title || m.original_title || '',
@@ -447,7 +446,7 @@ function coverFixer() {
           let title = String(body.title || '').trim();
           if (!tmdbId) {
             if (!title) { res.statusCode = 400; res.end(JSON.stringify({ ok: false, error: 'id o title requerido' })); return; }
-            const searchUrl = `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(title)}&language=es-ES&api_key=${encodeURIComponent(key)}`;
+            const searchUrl = `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(title)}&language=en-US&api_key=${encodeURIComponent(key)}`;
             const sr = await fetch(searchUrl);
             const sp = await sr.json();
             const first = Array.isArray(sp?.results) ? sp.results[0] : null;
@@ -457,14 +456,13 @@ function coverFixer() {
           }
           if (!title) { res.statusCode = 400; res.end(JSON.stringify({ ok: false, error: 'title requerido' })); return; }
 
-          // Detalle para el póster (fallback en-US si no hay localizado).
+          // Detalle del film (títulos/póster en INGLÉS).
           const detail = async (/** @type {string} */ language) => {
             const u = `https://api.themoviedb.org/3/movie/${encodeURIComponent(tmdbId)}?language=${language}&api_key=${encodeURIComponent(key)}`;
             const r = await fetch(u);
             return r.json();
           };
-          let movie = await detail('es-ES');
-          if (!movie?.poster_path) movie = await detail('en-US');
+          let movie = await detail('en-US');
           const posterPath = movie?.poster_path;
           if (!posterPath) { res.statusCode = 404; res.end(JSON.stringify({ ok: false, error: 'TMDB sin póster para ese film' })); return; }
           const posterUrl = `https://image.tmdb.org/t/p/original${posterPath}`;
@@ -514,6 +512,94 @@ function coverFixer() {
           });
           writeManifestAtomic(mPath, data);
           res.end(JSON.stringify({ ok: true, id, front: `/covers/${id}/front.jpg?t=${Date.now()}` }));
+        } catch (e) {
+          res.statusCode = 500;
+          res.end(JSON.stringify({ ok: false, error: String(e instanceof Error ? e.message : e) }));
+        }
+      });
+
+      // POST /api/movies/bulk → agrega VARIAS películas desde texto plano,
+      // una por línea: "Título | Año" (año opcional). Resuelve cada una en TMDB,
+      // baja su póster y normaliza 750x938 (contain blanco). Reporta creadas y
+      // las que no se encontraron. Reutiliza la misma lógica que /api/movies/add.
+      server.middlewares.use('/api/movies/bulk', async (req, res) => {
+        res.setHeader('Content-Type', 'application/json');
+        if (req.method !== 'POST') { res.statusCode = 405; res.end('{"ok":false}'); return; }
+        const key = readEnv('TMDB_API_KEY');
+        if (!key) { res.end(JSON.stringify({ ok: false, error: 'TMDB_API_KEY missing in .env' })); return; }
+        const raw = (await readRaw(req)).toString('utf8');
+        const lines = raw.split(/\r?\n/).map((/** @type {string} */ l) => l.trim()).filter(Boolean);
+        if (!lines.length) { res.statusCode = 400; res.end(JSON.stringify({ ok: false, error: 'lista vacía' })); return; }
+        try {
+          const { path: mPath, data } = readManifest(ROOT);
+          const taken = new Set((data.games || []).map((/** @type {any} */ g) => g.id));
+          const { default: sharp } = await import('sharp');
+          const created = [];
+          const skipped = [];
+
+          for (const line of lines) {
+            const parts = line.split('|').map((/** @type {string} */ s) => s.trim());
+            const title = parts[0];
+            const year = parts[1] ? Number(parts[1]) : 0;
+            if (!title) { skipped.push(line); continue; }
+            try {
+              // 1) Buscar el film en TMDB (inglés).
+              const searchUrl = `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(title)}${year ? `&year=${year}` : ''}&language=en-US&api_key=${encodeURIComponent(key)}`;
+              const sr = await fetch(searchUrl);
+              const sp = await sr.json();
+              const hit = Array.isArray(sp?.results) ? sp.results[0] : null;
+              if (!hit?.poster_path) { skipped.push(line); continue; }
+              const tmdbId = String(hit.id);
+              const posterUrl = `https://image.tmdb.org/t/p/original${hit.poster_path}`;
+              const releaseYear = (hit.release_date || '').toString().slice(0, 4);
+
+              // 2) id único en el manifiesto.
+              const baseId = slugify(title) || 'movie';
+              let id = baseId, n = 2;
+              while (taken.has(id)) id = `${baseId}-${n++}`;
+              taken.add(id);
+
+              // 3) bajar y normalizar el póster.
+              const imgRes = await fetch(posterUrl);
+              if (!imgRes.ok) { skipped.push(line); continue; }
+              const buf = Buffer.from(await imgRes.arrayBuffer());
+              const outDir = path.join(ROOT, 'public', 'covers', id);
+              fs.mkdirSync(outDir, { recursive: true });
+              await sharp(buf)
+                .resize(750, 938, { fit: 'contain', background: { r: 255, g: 255, b: 255 } })
+                .jpeg({ quality: 92 })
+                .toFile(path.join(outDir, 'front.jpg'));
+
+              data.games.push({
+                id,
+                title,
+                franchise: title.split(':')[0].trim() || title,
+                kind: 'movie',
+                platform: 'MOVIE',
+                year: Number(releaseYear) || new Date().getFullYear(),
+                region: 'us',
+                category: 'movie',
+                backExpected: 'no',
+                search: [title],
+                pick: true,
+                status: 'ok',
+                cover: {
+                  front: `covers/${id}/front.jpg`,
+                  source: 'tmdb',
+                  sourceUrl: posterUrl,
+                  externalId: tmdbId,
+                  matchedTitle: hit.title || title,
+                  fetchedAt: new Date().toISOString().slice(0, 19),
+                },
+              });
+              created.push(id);
+            } catch {
+              skipped.push(line);
+            }
+          }
+
+          if (created.length) writeManifestAtomic(mPath, data);
+          res.end(JSON.stringify({ ok: true, created: created.length, ids: created, skipped }));
         } catch (e) {
           res.statusCode = 500;
           res.end(JSON.stringify({ ok: false, error: String(e instanceof Error ? e.message : e) }));
@@ -578,7 +664,7 @@ function coverFixer() {
             .map((/** @type {any} */ g) => {
               const c = g.cover || {};
               return {
-                id: g.id, title: g.title, franchise: g.franchise, platform: g.platform,
+                id: g.id, kind: g.kind || 'game', title: g.title, franchise: g.franchise, platform: g.platform,
                 year: g.year, category: g.category, region: g.region,
                 backExpected: g.backExpected, status: g.status,
                 hasFront: Boolean(c.front), hasBack: Boolean(c.back),
@@ -618,9 +704,93 @@ function coverFixer() {
   };
 }
 
+/** CRC32 table (IEEE 802.3) for the ZIP central directory. Built once. */
+const CRC_TABLE = (() => {
+  /** @type {number[]} */
+  const table = new Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+/** CRC32 of a Buffer, as an unsigned 32-bit int.
+ * @param {Buffer} buf */
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+/**
+ * Dependency-free ZIP writer (STORE, no compression). JPGs are already
+ * compressed, so STORE keeps this tiny and fast. Returns a single Buffer.
+ * @param {{ name: string, data: Buffer }[]} entries
+ */
+function buildZip(entries) {
+  /** @type {Buffer[]} */
+  const locals = [];
+  /** @type {Buffer[]} */
+  const centrals = [];
+  let offset = 0;
+  for (const { name, data } of entries) {
+    const nameBuf = Buffer.from(name, 'utf8');
+    const crc = crc32(data);
+    const size = data.length;
+    // Local file header (30 bytes + name).
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0); // signature
+    local.writeUInt16LE(20, 4);         // version needed
+    local.writeUInt16LE(0x0800, 6);     // flags (UTF-8 names)
+    local.writeUInt16LE(0, 8);          // method: STORE
+    local.writeUInt16LE(0, 10);         // mod time
+    local.writeUInt16LE(0, 12);         // mod date
+    local.writeUInt32LE(crc, 14);
+    local.writeUInt32LE(size, 18);      // compressed size
+    local.writeUInt32LE(size, 22);      // uncompressed size
+    local.writeUInt16LE(nameBuf.length, 26);
+    local.writeUInt16LE(0, 28);         // extra length
+    locals.push(local, nameBuf, data);
+    // Central directory record (46 bytes + name).
+    const central = Buffer.alloc(46);
+    central.writeUInt32LE(0x02014b50, 0);
+    central.writeUInt16LE(20, 4);       // version made by
+    central.writeUInt16LE(20, 6);       // version needed
+    central.writeUInt16LE(0x0800, 8);   // flags
+    central.writeUInt16LE(0, 10);       // method STORE
+    central.writeUInt16LE(0, 12);
+    central.writeUInt16LE(0, 14);
+    central.writeUInt32LE(crc, 16);
+    central.writeUInt32LE(size, 20);
+    central.writeUInt32LE(size, 24);
+    central.writeUInt16LE(nameBuf.length, 28);
+    central.writeUInt16LE(0, 30);       // extra
+    central.writeUInt16LE(0, 32);       // comment
+    central.writeUInt16LE(0, 34);       // disk number
+    central.writeUInt16LE(0, 36);       // internal attrs
+    central.writeUInt32LE(0, 38);       // external attrs
+    central.writeUInt32LE(offset, 42);  // local header offset
+    centrals.push(central, nameBuf);
+    offset += local.length + nameBuf.length + data.length;
+  }
+  const centralBuf = Buffer.concat(centrals);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);     // EOCD signature
+  end.writeUInt16LE(0, 4);              // disk
+  end.writeUInt16LE(0, 6);              // central dir disk
+  end.writeUInt16LE(entries.length, 8);
+  end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(centralBuf.length, 12);
+  end.writeUInt32LE(offset, 16);
+  end.writeUInt16LE(0, 20);             // comment length
+  return Buffer.concat([...locals, centralBuf, end]);
+}
+
 /**
  * Print bridge (dev-only):
- *  - GET  /api/print  Ã¢â€ â€™ regenerates PDFs from the current selection.json and
+ *  - GET  /api/print  Ã¢â€ â€™ regenerates PDFs from the current selection.json and
  *                       returns { ok, front, back } with browser-openable URLs.
  *  - GET  /print/<f>  Ã¢â€ â€™ serves the generated files from web/print/.
  * Runs the same script as the CLI, so geometry stays identical.
@@ -662,8 +832,8 @@ function printBridge() {
             const parsed = JSON.parse(body);
             ids = parsed?.ids ?? [];
             // Only allow known fits; default 'fill' (llavero nuevo).
-            if (['art', 'fill', 'stretch', 'poster', 'cover', 'contain', 'window'].includes(parsed?.fit)) fit = parsed.fit;
-            if (['new', 'old'].includes(parsed?.size)) size = parsed.size;
+            if (['art', 'fill', 'stretch', 'poster', 'cover', 'contain', 'window', 'smart'].includes(parsed?.fit)) fit = parsed.fit;
+            if (['new', 'old', 'std', 'auto'].includes(parsed?.size)) size = parsed.size;
           } catch { /* empty */ }
           if (!Array.isArray(ids) || !ids.length) {
             res.statusCode = 400;
@@ -685,6 +855,46 @@ function printBridge() {
             });
           });
         });
+      });
+
+      // Download the RAW cover JPGs for the given ids as a single ZIP.
+      //   GET /api/export/download?ids=a,b,c&side=front|back|both
+      // Reads web/public/covers/<id>/{front,back}.jpg, bundles with the
+      // dependency-free STORE-only writer above, streams application/zip.
+      // Missing files are skipped (never fail the whole batch). Guards against
+      // path traversal (ids restricted to [a-z0-9-], resolved under covers/).
+      server.middlewares.use('/api/export/download', (req, res) => {
+        if (req.method !== 'GET') { res.statusCode = 405; res.end('method not allowed'); return; }
+        const u = new URL(req.url || '/', 'http://localhost');
+        const rawIds = (u.searchParams.get('ids') || '').split(',').map((s) => s.trim()).filter(Boolean);
+        const sideParam = u.searchParams.get('side');
+        const side = sideParam === 'front' || sideParam === 'back' ? sideParam : 'both';
+        const COVERS = path.join(ROOT, 'public', 'covers');
+        const MAX_IDS = 200;
+        const ids = rawIds.filter((i) => /^[a-z0-9-]+$/i.test(i)).slice(0, MAX_IDS);
+        if (!ids.length) { res.statusCode = 400; res.end(JSON.stringify({ ok: false, error: 'ids required' })); return; }
+        const sides = side === 'both' ? ['front', 'back'] : [side];
+        /** @type {{ name: string, data: Buffer }[]} */
+        const entries = [];
+        for (const id of ids) {
+          for (const s of sides) {
+            const abs = path.join(COVERS, id, `${s}.jpg`);
+            if (!path.resolve(abs).startsWith(path.resolve(COVERS))) continue;
+            try { entries.push({ name: `${id}-${s}.jpg`, data: fs.readFileSync(abs) }); }
+            catch { /* missing side: skip */ }
+          }
+        }
+        if (!entries.length) { res.statusCode = 404; res.end(JSON.stringify({ ok: false, error: 'no images for those ids' })); return; }
+        try {
+          const zip = buildZip(entries);
+          res.setHeader('Content-Type', 'application/zip');
+          res.setHeader('Content-Disposition', `attachment; filename="covers-${Date.now()}.zip"`);
+          res.setHeader('Content-Length', zip.length);
+          res.end(zip);
+        } catch (e) {
+          res.statusCode = 500;
+          res.end(JSON.stringify({ ok: false, error: String(e instanceof Error ? e.message : e) }));
+        }
       });
     },
   };

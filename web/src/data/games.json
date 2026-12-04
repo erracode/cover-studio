@@ -222,8 +222,8 @@
     },
     {
       "id": "pokemon-sword",
-      "title": "Pokémon Sword",
-      "franchise": "Pokémon",
+      "title": "PokÃ©mon Sword",
+      "franchise": "PokÃ©mon",
       "platform": "SWITCH",
       "year": 2019,
       "region": "us",
@@ -275,7 +275,7 @@
         "Final Fantasy X"
       ],
       "pick": false,
-      "note": "Alternate to FF7 Remake — PS2 nostalgia pick for LatAm",
+      "note": "Alternate to FF7 Remake â€” PS2 nostalgia pick for LatAm",
       "status": "pending"
     },
     {
@@ -435,7 +435,7 @@
         "Grand Theft Auto V"
       ],
       "pick": false,
-      "note": "Alternate to San Andreas — modern pick",
+      "note": "Alternate to San Andreas â€” modern pick",
       "status": "pending"
     },
     {
@@ -472,7 +472,7 @@
         "God of War II"
       ],
       "pick": false,
-      "note": "Alternate to GoW 2018 — PS2 nostalgia",
+      "note": "Alternate to GoW 2018 â€” PS2 nostalgia",
       "status": "pending"
     },
     {
@@ -511,7 +511,7 @@
         "Resident Evil 2 Remake"
       ],
       "pick": true,
-      "note": "Alternate to RE4 — modern pick",
+      "note": "Alternate to RE4 â€” modern pick",
       "status": "ok",
       "cover": {
         "front": "covers/resident-evil-2-remake/front.jpg",
@@ -705,8 +705,9 @@
       "cover": {
         "front": "covers/silent-hill-2/front.jpg",
         "back": "covers/silent-hill-2/back.jpg",
-        "source": "thegamesdb",
-        "fetchedAt": "2026-12-02T17:22:42"
+        "source": "upload",
+        "fetchedAt": "2026-12-04T18:27:29",
+        "backSource": "upload"
       }
     },
     {
@@ -1279,7 +1280,7 @@
         "front": "covers/cod-black-ops-2/front.jpg",
         "back": "covers/cod-black-ops-2/back.jpg",
         "source": "upload",
-        "fetchedAt": "2026-12-03T00:52:59",
+        "fetchedAt": "2026-12-04T20:20:52",
         "sourceUrl": "upload",
         "backSource": "upload"
       }
@@ -1967,7 +1968,7 @@
         "Genshin Impact"
       ],
       "pick": false,
-      "note": "Digital-only, no official box — fan art required",
+      "note": "Digital-only, no official box â€” fan art required",
       "status": "fanart",
       "cover": {
         "front": "covers/genshin-impact/front.jpg",
@@ -1989,7 +1990,7 @@
         "League of Legends"
       ],
       "pick": false,
-      "note": "Digital-only, no official box — fan art required",
+      "note": "Digital-only, no official box â€” fan art required",
       "status": "fanart",
       "cover": {
         "front": "covers/league-of-legends/front.jpg",
@@ -2011,7 +2012,7 @@
         "Fortnite"
       ],
       "pick": false,
-      "note": "Digital-only, no official box — fan art required",
+      "note": "Digital-only, no official box â€” fan art required",
       "status": "fanart",
       "cover": {
         "front": "covers/fortnite/front.jpg",
@@ -2033,7 +2034,7 @@
         "Counter-Strike Global Offensive"
       ],
       "pick": false,
-      "note": "Digital-only, no official box — fan art required",
+      "note": "Digital-only, no official box â€” fan art required",
       "status": "fanart",
       "cover": {
         "front": "covers/csgo/front.jpg",
@@ -2055,7 +2056,7 @@
         "VALORANT"
       ],
       "pick": false,
-      "note": "Digital-only, no official box — fan art required",
+      "note": "Digital-only, no official box â€” fan art required",
       "status": "fanart",
       "cover": {
         "front": "covers/valorant/front.jpg",
@@ -2793,11 +2794,135 @@
       "status": "ok",
       "cover": {
         "front": "covers/mouthwashing/front.jpg",
-        "source": "steamgriddb",
+        "source": "upload",
         "sourceUrl": "https://cdn2.steamgriddb.com/grid/20b9686ae90039dd7216f07c6bdd3211.png",
         "externalId": "5426126",
         "matchedTitle": "Mouthwashing",
-        "fetchedAt": "2026-12-04T16:49:59"
+        "fetchedAt": "2026-12-04T18:31:29",
+        "back": "covers/mouthwashing/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "inception",
+      "title": "Inception",
+      "franchise": "Inception",
+      "kind": "movie",
+      "platform": "MOVIE",
+      "year": 2010,
+      "region": "us",
+      "category": "movie",
+      "backExpected": "no",
+      "search": [
+        "Inception"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/inception/front.jpg",
+        "source": "tmdb",
+        "sourceUrl": "https://image.tmdb.org/t/p/original/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+        "externalId": "27205",
+        "matchedTitle": "Inception",
+        "fetchedAt": "2026-12-04T17:15:28"
+      }
+    },
+    {
+      "id": "the-matrix",
+      "title": "The Matrix",
+      "franchise": "The Matrix",
+      "kind": "movie",
+      "platform": "MOVIE",
+      "year": 1999,
+      "region": "us",
+      "category": "movie",
+      "backExpected": "no",
+      "search": [
+        "The Matrix"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/the-matrix/front.jpg",
+        "source": "tmdb",
+        "sourceUrl": "https://image.tmdb.org/t/p/original/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
+        "externalId": "603",
+        "matchedTitle": "The Matrix",
+        "fetchedAt": "2026-12-04T17:15:28"
+      }
+    },
+    {
+      "id": "dune",
+      "title": "Dune",
+      "franchise": "Dune",
+      "kind": "movie",
+      "platform": "MOVIE",
+      "year": 2021,
+      "region": "us",
+      "category": "movie",
+      "backExpected": "no",
+      "search": [
+        "Dune"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/dune/front.jpg",
+        "source": "upload",
+        "sourceUrl": "upload",
+        "externalId": "438631",
+        "matchedTitle": "Dune",
+        "fetchedAt": "2026-12-04T17:27:43"
+      }
+    },
+    {
+      "id": "avatar",
+      "title": "Avatar",
+      "franchise": "Avatar",
+      "kind": "movie",
+      "platform": "MOVIE",
+      "year": 2009,
+      "region": "us",
+      "category": "movie",
+      "backExpected": "no",
+      "search": [
+        "Avatar"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/avatar/front.jpg",
+        "source": "upload",
+        "sourceUrl": "upload",
+        "externalId": "19995",
+        "matchedTitle": "Avatar",
+        "fetchedAt": "2026-12-04T17:32:12",
+        "back": "covers/avatar/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "god-of-war",
+      "title": "God of War",
+      "franchise": "God of War",
+      "platform": "PS2",
+      "year": 2005,
+      "region": "us",
+      "category": "western",
+      "backExpected": "maybe",
+      "search": [
+        "God of War"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/god-of-war/front.jpg",
+        "back": "covers/god-of-war/back.jpg",
+        "source": "thegamesdb",
+        "sourceUrl": "https://cdn.thegamesdb.net/images/original/boxart/front/26-2.jpg",
+        "externalId": "26",
+        "matchedTitle": "God of War",
+        "fetchedAt": "2026-12-04T15:30:25"
       }
     }
   ]

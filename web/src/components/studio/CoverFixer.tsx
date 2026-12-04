@@ -68,20 +68,41 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
   const [bulkRows, setBulkRows] = useState<BulkRow[]>([]);
   const [bulkBusy, setBulkBusy] = useState(false);
 
+  const isMovie = game.kind === 'movie';
+
   const runSearch = async (term: string) => {
     const q = term.trim();
     if (!q) return;
     setLoading(true); setError(null); setPhase('search');
     setActiveGame(null); setGrids([]); setSelectedGrid(null);
     try {
-      const r = await fetch('/api/cover/search', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ gameId: q }),
-      });
-      const d = await r.json();
-      if (!d.ok) throw new Error(d.error || 'search failed');
-      setSearchGames(Array.isArray(d.games) ? d.games : []);
+      if (isMovie) {
+        // Películas: buscar en TMDB (títulos en inglés).
+        const r = await fetch('/api/movies/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q }),
+        });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error || 'search failed');
+        const hits = Array.isArray(d.results) ? d.results : [];
+        // Map TMDB results to the shared SgdbGame shape for the results list.
+        setSearchGames(hits.map((m: any) => ({
+          id: m.id,
+          name: m.title,
+          release_date: m.year ? Date.parse(`${m.year}-01-01`) / 1000 : undefined,
+          _poster: m.posterUrl,
+        })) as any);
+      } else {
+        const r = await fetch('/api/cover/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gameId: q }),
+        });
+        const d = await r.json();
+        if (!d.ok) throw new Error(d.error || 'search failed');
+        setSearchGames(Array.isArray(d.games) ? d.games : []);
+      }
     } catch (e: any) {
       setError(String(e?.message || e));
     } finally {
@@ -90,8 +111,23 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
   };
 
   const loadGrids = async (g: SgdbGame) => {
-    setActiveGame(g); setSelectedGrid(null); setGrids([]); setLoading(true);
-    setError(null); setPhase('grids');
+    setActiveGame(g); setSelectedGrid(null); setGrids([]); setError(null);
+    // Películas: el único "grid" es el póster del resultado TMDB → saltar a grids.
+    if (isMovie) {
+      const poster = (g as any)._poster as string | undefined;
+      setPhase('grids');
+      if (poster) {
+        const grid: SgdbGrid = {
+          id: g.id, url: poster, thumb: poster, width: 1000, height: 1500,
+        };
+        setGrids([grid]);
+        setSelectedGrid(grid);
+      } else {
+        setError('Esta película no tiene póster en TMDB.');
+      }
+      return;
+    }
+    setLoading(true); setPhase('grids');
     try {
       const r = await fetch('/api/cover/grids', {
         method: 'POST',

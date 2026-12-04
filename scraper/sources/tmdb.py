@@ -35,7 +35,7 @@ from sources.base import ArtResult, Candidate, GameQuery
 API = "https://api.themoviedb.org/3"
 IMG_BASE = "https://image.tmdb.org/t/p/original"
 # Idioma principal en español; si no hay resultados se reintenta en inglés.
-LANG_PRIMARY = "es-ES"
+LANG_PRIMARY = "en-US"
 LANG_FALLBACK = "en-US"
 
 
