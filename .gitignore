@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+dist/
+.astro/
+
+# Scraper output (regenerable; no commitear binarios de carátulas pesadas)
+web/public/covers/*
+!web/public/covers/.gitkeep
+scraper/report.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tooling / scratch (NO commitear: skills de terceros, scratch de extracción, memoria local)
+.agents/
+_extract/
+.engram/
+skills-lock.json
+
+web/.data/
+web/print/
+web/src/data/selection.json
+*.log
+dev.log
+dev.err.log

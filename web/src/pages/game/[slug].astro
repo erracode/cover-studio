@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getGames } from '../../data/loader';
+
+export async function getStaticPaths() {
+  const games = await getGames();
+  return games.map((g) => ({ params: { slug: g.id }, props: { game: g } }));
+}
+
+const { game } = Astro.props;
+---
+<Base title={`${game.title} · Cover Studio`} description={`${game.title} (${game.platform}, ${game.year}) — carátula para llavero.`}>
+  <main style="max-width:1000px;margin:0 auto;padding:48px 24px;">
+    <a href="/" class="data" style="color:var(--muted);font-size:12px;text-decoration:none;">← Volver al studio</a>
+
+    <div style="display:flex;gap:40px;flex-wrap:wrap;margin-top:24px;align-items:flex-start;">
+      <div style="flex:0 0 320px;">
+        {game.front
+          ? <img src={game.front} alt={`${game.title} frente`} style="width:100%;border-radius:10px;box-shadow:0 30px 60px -24px #000;" />
+          : <div style="width:100%;aspect-ratio:3/4;background:var(--bg-elev);border-radius:10px;"></div>}
+      </div>
+      <div style="flex:1;min-width:260px;">
+        <span class="eyebrow">{game.category}</span>
+        <h1 style="font-family:var(--font-ui);font-size:38px;line-height:1.1;margin:10px 0 12px;">{game.title}</h1>
+        <p class="data" style="color:var(--muted);font-size:13px;margin:0 0 24px;">
+          {game.platform} · {game.year} · {game.franchise}
+        </p>
+
+        <dl class="data" style="display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:13px;margin:0 0 28px;">
+          <dt style="color:var(--muted);">Región</dt><dd style="margin:0;">{game.region}</dd>
+          <dt style="color:var(--muted);">Contraportada</dt><dd style="margin:0;">{game.hasBack ? 'Disponible' : 'No disponible'}</dd>
+          <dt style="color:var(--muted);">Fuente</dt><dd style="margin:0;">{game.source ?? '—'}</dd>
+          <dt style="color:var(--muted);">Estado</dt><dd style="margin:0;">{game.status}</dd>
+        </dl>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="/" class="data" style="background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:600;">Ver en el studio</a>
+          {game.back && <img src={game.back} alt={`${game.title} contra`} style="height:64px;border-radius:4px;" />}
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

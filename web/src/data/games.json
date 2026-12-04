@@ -1,0 +1,2804 @@
+{
+  "$schema": "./games.schema.json",
+  "version": 1,
+  "updatedAt": "2026-12-04",
+  "notes": "Master manifest for keychain covers. One entry per FRANCHISE (no repeats). 'pick: false' entries are alternates kept for later swaps. platformId = ScreenScraper system id. backExpected: yes|maybe|no. status is runtime state the scraper fills in.",
+  "regions": {
+    "default": "us",
+    "hint": "us = NTSC, matches LatAm market. Scraper falls back to wor/eu if us art missing."
+  },
+  "platforms": {
+    "PS1": 57,
+    "PS2": 58,
+    "PS3": 59,
+    "PS4": 60,
+    "PS5": 284,
+    "PSP": 61,
+    "VITA": 62,
+    "XBOX": 32,
+    "XBOX360": 33,
+    "XBOXONE": 34,
+    "GC": 13,
+    "WII": 16,
+    "WIIU": 18,
+    "SWITCH": 225,
+    "NES": 3,
+    "SNES": 4,
+    "N64": 14,
+    "GBA": 12,
+    "GBC": 10,
+    "GB": 9,
+    "NDS": 15,
+    "N3DS": 17,
+    "DREAMCAST": 23,
+    "SATURN": 22,
+    "MEGADRIVE": 1,
+    "PC": 138
+  },
+  "games": [
+    {
+      "id": "dbz-budokai-tenkaichi-3",
+      "title": "Dragon Ball Z: Budokai Tenkaichi 3",
+      "franchise": "Dragon Ball",
+      "platform": "PS2",
+      "year": 2007,
+      "region": "us",
+      "category": "anime",
+      "backExpected": "yes",
+      "search": [
+        "Dragon Ball Z Budokai Tenkaichi 3"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/dbz-budokai-tenkaichi-3/front.jpg",
+        "back": "covers/dbz-budokai-tenkaichi-3/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:08"
+      }
+    },
+    {
+      "id": "naruto-storm-4",
+      "title": "Naruto Shippuden: Ultimate Ninja Storm 4",
+      "franchise": "Naruto",
+      "platform": "PS4",
+      "year": 2016,
+      "region": "us",
+      "category": "anime",
+      "backExpected": "yes",
+      "search": [
+        "Naruto Shippuden Ultimate Ninja Storm 4"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/naruto-storm-4/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:50:52"
+      }
+    },
+    {
+      "id": "one-piece-pirate-warriors-4",
+      "title": "One Piece: Pirate Warriors 4",
+      "franchise": "One Piece",
+      "platform": "PS4",
+      "year": 2020,
+      "region": "us",
+      "category": "anime",
+      "backExpected": "yes",
+      "search": [
+        "One Piece Pirate Warriors 4"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/one-piece-pirate-warriors-4/front.jpg",
+        "back": "covers/one-piece-pirate-warriors-4/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:50:56"
+      }
+    },
+    {
+      "id": "demon-slayer-hinokami",
+      "title": "Demon Slayer: The Hinokami Chronicles",
+      "franchise": "Demon Slayer",
+      "platform": "PS4",
+      "year": 2021,
+      "region": "us",
+      "category": "anime",
+      "backExpected": "yes",
+      "search": [
+        "Kimetsu no Yaiba Hinokami Keppuutan",
+        "Demon Slayer Hinokami Chronicles"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/demon-slayer-hinokami/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:51:03"
+      }
+    },
+    {
+      "id": "jujutsu-kaisen-cursed-clash",
+      "title": "Jujutsu Kaisen: Cursed Clash",
+      "franchise": "Jujutsu Kaisen",
+      "platform": "PS4",
+      "year": 2024,
+      "region": "us",
+      "category": "anime",
+      "backExpected": "maybe",
+      "search": [
+        "Jujutsu Kaisen Cursed Clash"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/jujutsu-kaisen-cursed-clash/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:51:10"
+      }
+    },
+    {
+      "id": "sao-fatal-bullet",
+      "title": "Sword Art Online: Fatal Bullet",
+      "franchise": "Sword Art Online",
+      "platform": "PS4",
+      "year": 2018,
+      "region": "us",
+      "category": "anime",
+      "backExpected": "maybe",
+      "search": [
+        "Sword Art Online Fatal Bullet"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/sao-fatal-bullet/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:51:17"
+      }
+    },
+    {
+      "id": "mha-ones-justice-2",
+      "title": "My Hero One's Justice 2",
+      "franchise": "My Hero Academia",
+      "platform": "PS4",
+      "year": 2020,
+      "region": "us",
+      "category": "anime",
+      "backExpected": "maybe",
+      "search": [
+        "My Hero One's Justice 2",
+        "Boku no Hero Academia One's Justice 2"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/mha-ones-justice-2/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:51:23"
+      }
+    },
+    {
+      "id": "digimon-cyber-sleuth",
+      "title": "Digimon Story: Cyber Sleuth",
+      "franchise": "Digimon",
+      "platform": "PS4",
+      "year": 2015,
+      "region": "us",
+      "category": "anime",
+      "backExpected": "maybe",
+      "search": [
+        "Digimon Story Cyber Sleuth"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/digimon-cyber-sleuth/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:51:30"
+      }
+    },
+    {
+      "id": "yugioh-legacy-duelist",
+      "title": "Yu-Gi-Oh! Legacy of the Duelist",
+      "franchise": "Yu-Gi-Oh!",
+      "platform": "PS4",
+      "year": 2015,
+      "region": "us",
+      "category": "anime",
+      "backExpected": "maybe",
+      "search": [
+        "Yu-Gi-Oh Legacy of the Duelist"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/yugioh-legacy-duelist/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:51:37"
+      }
+    },
+    {
+      "id": "pokemon-sword",
+      "title": "Pokémon Sword",
+      "franchise": "Pokémon",
+      "platform": "SWITCH",
+      "year": 2019,
+      "region": "us",
+      "category": "anime",
+      "backExpected": "yes",
+      "search": [
+        "Pokemon Sword"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/pokemon-sword/front.jpg",
+        "back": "covers/pokemon-sword/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:38:55"
+      }
+    },
+    {
+      "id": "ff7-remake",
+      "title": "Final Fantasy VII Remake",
+      "franchise": "Final Fantasy",
+      "platform": "PS4",
+      "year": 2020,
+      "region": "us",
+      "category": "jrpg",
+      "backExpected": "yes",
+      "search": [
+        "Final Fantasy VII Remake"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/ff7-remake/front.jpg",
+        "back": "covers/ff7-remake/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:51:43"
+      }
+    },
+    {
+      "id": "ffx",
+      "title": "Final Fantasy X",
+      "franchise": "Final Fantasy",
+      "platform": "PS2",
+      "year": 2001,
+      "region": "us",
+      "category": "jrpg",
+      "backExpected": "yes",
+      "search": [
+        "Final Fantasy X"
+      ],
+      "pick": false,
+      "note": "Alternate to FF7 Remake — PS2 nostalgia pick for LatAm",
+      "status": "pending"
+    },
+    {
+      "id": "kingdom-hearts-3",
+      "title": "Kingdom Hearts III",
+      "franchise": "Kingdom Hearts",
+      "platform": "PS4",
+      "year": 2019,
+      "region": "us",
+      "category": "jrpg",
+      "backExpected": "yes",
+      "search": [
+        "Kingdom Hearts III"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/kingdom-hearts-3/front.jpg",
+        "back": "covers/kingdom-hearts-3/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:51:48"
+      }
+    },
+    {
+      "id": "persona-5-royal",
+      "title": "Persona 5 Royal",
+      "franchise": "Persona",
+      "platform": "PS4",
+      "year": 2020,
+      "region": "us",
+      "category": "jrpg",
+      "backExpected": "yes",
+      "search": [
+        "Persona 5 Royal"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/persona-5-royal/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:51:54"
+      }
+    },
+    {
+      "id": "nier-automata",
+      "title": "NieR: Automata",
+      "franchise": "NieR",
+      "platform": "PS4",
+      "year": 2017,
+      "region": "us",
+      "category": "jrpg",
+      "backExpected": "yes",
+      "search": [
+        "NieR Automata"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/nier-automata/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:52:01"
+      }
+    },
+    {
+      "id": "xenoblade-3",
+      "title": "Xenoblade Chronicles 3",
+      "franchise": "Xenoblade",
+      "platform": "SWITCH",
+      "year": 2022,
+      "region": "us",
+      "category": "jrpg",
+      "backExpected": "maybe",
+      "search": [
+        "Xenoblade Chronicles 3"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/xenoblade-3/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:39:02"
+      }
+    },
+    {
+      "id": "tales-of-arise",
+      "title": "Tales of Arise",
+      "franchise": "Tales",
+      "platform": "PS4",
+      "year": 2021,
+      "region": "us",
+      "category": "jrpg",
+      "backExpected": "maybe",
+      "search": [
+        "Tales of Arise"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/tales-of-arise/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:52:14"
+      }
+    },
+    {
+      "id": "fire-emblem-three-houses",
+      "title": "Fire Emblem: Three Houses",
+      "franchise": "Fire Emblem",
+      "platform": "SWITCH",
+      "year": 2019,
+      "region": "us",
+      "category": "jrpg",
+      "backExpected": "yes",
+      "search": [
+        "Fire Emblem Three Houses"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/fire-emblem-three-houses/front.jpg",
+        "back": "covers/fire-emblem-three-houses/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:39:23"
+      }
+    },
+    {
+      "id": "gta-san-andreas",
+      "title": "Grand Theft Auto: San Andreas",
+      "franchise": "Grand Theft Auto",
+      "platform": "PS2",
+      "year": 2004,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Grand Theft Auto San Andreas",
+        "GTA San Andreas"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/gta-san-andreas/front.jpg",
+        "back": "covers/gta-san-andreas/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:12"
+      }
+    },
+    {
+      "id": "gta-v",
+      "title": "Grand Theft Auto V",
+      "franchise": "Grand Theft Auto",
+      "platform": "PS4",
+      "year": 2014,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Grand Theft Auto V"
+      ],
+      "pick": false,
+      "note": "Alternate to San Andreas — modern pick",
+      "status": "pending"
+    },
+    {
+      "id": "god-of-war-2018",
+      "title": "God of War",
+      "franchise": "God of War",
+      "platform": "PS4",
+      "year": 2018,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "God of War 2018"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/god-of-war-2018/front.jpg",
+        "back": "covers/god-of-war-2018/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:52:27"
+      }
+    },
+    {
+      "id": "god-of-war-2",
+      "title": "God of War II",
+      "franchise": "God of War",
+      "platform": "PS2",
+      "year": 2007,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "God of War II"
+      ],
+      "pick": false,
+      "note": "Alternate to GoW 2018 — PS2 nostalgia",
+      "status": "pending"
+    },
+    {
+      "id": "resident-evil-4",
+      "title": "Resident Evil 4",
+      "franchise": "Resident Evil",
+      "platform": "PS2",
+      "year": 2005,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Resident Evil 4"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/resident-evil-4/front.jpg",
+        "back": "covers/resident-evil-4/back.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:30:00",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "resident-evil-2-remake",
+      "title": "Resident Evil 2",
+      "franchise": "Resident Evil",
+      "platform": "PS4",
+      "year": 2019,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Resident Evil 2",
+        "Resident Evil 2 Remake"
+      ],
+      "pick": true,
+      "note": "Alternate to RE4 — modern pick",
+      "status": "ok",
+      "cover": {
+        "front": "covers/resident-evil-2-remake/front.jpg",
+        "back": "covers/resident-evil-2-remake/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:35:23"
+      }
+    },
+    {
+      "id": "shadow-of-the-colossus",
+      "title": "Shadow of the Colossus",
+      "franchise": "Shadow of the Colossus",
+      "platform": "PS2",
+      "year": 2005,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Shadow of the Colossus"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/shadow-of-the-colossus/front.jpg",
+        "back": "covers/shadow-of-the-colossus/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:19"
+      }
+    },
+    {
+      "id": "devil-may-cry-3",
+      "title": "Devil May Cry 3",
+      "franchise": "Devil May Cry",
+      "platform": "PS2",
+      "year": 2005,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Devil May Cry 3 Dante's Awakening"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/devil-may-cry-3/front.jpg",
+        "back": "covers/devil-may-cry-3/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:21"
+      }
+    },
+    {
+      "id": "mgs3",
+      "title": "Metal Gear Solid 3: Snake Eater",
+      "franchise": "Metal Gear",
+      "platform": "PS2",
+      "year": 2004,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Metal Gear Solid 3 Snake Eater"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/mgs3/front.jpg",
+        "back": "covers/mgs3/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:24"
+      }
+    },
+    {
+      "id": "mgs2",
+      "title": "Metal Gear Solid 2: Sons of Liberty",
+      "franchise": "Metal Gear",
+      "platform": "PS2",
+      "year": 2001,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Metal Gear Solid 2 Sons of Liberty"
+      ],
+      "pick": false,
+      "note": "Alternate to MGS3",
+      "status": "pending"
+    },
+    {
+      "id": "nfs-most-wanted",
+      "title": "Need for Speed: Most Wanted",
+      "franchise": "Need for Speed",
+      "platform": "PS2",
+      "year": 2005,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Need for Speed Most Wanted"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/nfs-most-wanted/front.jpg",
+        "back": "covers/nfs-most-wanted/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:27"
+      }
+    },
+    {
+      "id": "pes-6",
+      "title": "Pro Evolution Soccer 6",
+      "franchise": "Pro Evolution Soccer",
+      "platform": "PS2",
+      "year": 2006,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Pro Evolution Soccer 6",
+        "Winning Eleven"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/pes-6/front.jpg",
+        "back": "covers/pes-6/back.jpg",
+        "source": "steamgriddb",
+        "fetchedAt": "2026-12-03T00:39:18",
+        "sourceUrl": "https://cdn2.steamgriddb.com/grid/708db27af0fb5709ac8ee39916aea141.png",
+        "externalId": "5252870",
+        "matchedTitle": "Pro Evolution Soccer 6"
+      }
+    },
+    {
+      "id": "tekken-5",
+      "title": "Tekken 5",
+      "franchise": "Tekken",
+      "platform": "PS2",
+      "year": 2004,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Tekken 5"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/tekken-5/front.jpg",
+        "back": "covers/tekken-5/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:35"
+      }
+    },
+    {
+      "id": "mortal-kombat-2011",
+      "title": "Mortal Kombat (2011)",
+      "franchise": "Mortal Kombat",
+      "platform": "PS3",
+      "year": 2011,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Mortal Kombat 2011",
+        "Mortal Kombat Komplete Edition"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/mortal-kombat-2011/front.jpg",
+        "back": "covers/mortal-kombat-2011/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:39"
+      }
+    },
+    {
+      "id": "silent-hill-2",
+      "title": "Silent Hill 2",
+      "franchise": "Silent Hill",
+      "platform": "PS2",
+      "year": 2001,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Silent Hill 2"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/silent-hill-2/front.jpg",
+        "back": "covers/silent-hill-2/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:42"
+      }
+    },
+    {
+      "id": "crash-nsane",
+      "title": "Crash Bandicoot N. Sane Trilogy",
+      "franchise": "Crash Bandicoot",
+      "platform": "PS4",
+      "year": 2017,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Crash Bandicoot N Sane Trilogy"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/crash-nsane/front.jpg",
+        "back": "covers/crash-nsane/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:53:02"
+      }
+    },
+    {
+      "id": "spyro-reignited",
+      "title": "Spyro Reignited Trilogy",
+      "franchise": "Spyro",
+      "platform": "PS4",
+      "year": 2018,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Spyro Reignited Trilogy"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/spyro-reignited/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:53:09"
+      }
+    },
+    {
+      "id": "jak-and-daxter",
+      "title": "Jak and Daxter: The Precursor Legacy",
+      "franchise": "Jak and Daxter",
+      "platform": "PS2",
+      "year": 2001,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Jak and Daxter The Precursor Legacy"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/jak-and-daxter/front.jpg",
+        "back": "covers/jak-and-daxter/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:46"
+      }
+    },
+    {
+      "id": "ratchet-and-clank-2016",
+      "title": "Ratchet & Clank (2016)",
+      "franchise": "Ratchet & Clank",
+      "platform": "PS4",
+      "year": 2016,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Ratchet and Clank 2016"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/ratchet-and-clank-2016/front.jpg",
+        "back": "covers/ratchet-and-clank-2016/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:53:20"
+      }
+    },
+    {
+      "id": "sly-cooper",
+      "title": "Sly Cooper and the Thievius Raccoonus",
+      "franchise": "Sly Cooper",
+      "platform": "PS2",
+      "year": 2002,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "maybe",
+      "search": [
+        "Sly Cooper and the Thievius Raccoonus"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/sly-cooper/front.jpg",
+        "back": "covers/sly-cooper/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:50"
+      }
+    },
+    {
+      "id": "ico",
+      "title": "ICO",
+      "franchise": "ICO",
+      "platform": "PS2",
+      "year": 2001,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "ICO"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/ico/front.jpg",
+        "back": "covers/ico/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:55"
+      }
+    },
+    {
+      "id": "manhunt",
+      "title": "Manhunt",
+      "franchise": "Manhunt",
+      "platform": "PS2",
+      "year": 2003,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Manhunt"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/manhunt/front.jpg",
+        "back": "covers/manhunt/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:22:57"
+      }
+    },
+    {
+      "id": "god-hand",
+      "title": "God Hand",
+      "franchise": "God Hand",
+      "platform": "PS2",
+      "year": 2006,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "maybe",
+      "search": [
+        "God Hand"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/god-hand/front.jpg",
+        "back": "covers/god-hand/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:23:00"
+      }
+    },
+    {
+      "id": "fifa-street",
+      "title": "FIFA Street",
+      "franchise": "FIFA",
+      "platform": "PS2",
+      "year": 2005,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "FIFA Street"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/fifa-street/front.jpg",
+        "back": "covers/fifa-street/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:23:04"
+      }
+    },
+    {
+      "id": "guitar-hero",
+      "title": "Guitar Hero",
+      "franchise": "Guitar Hero",
+      "platform": "PS2",
+      "year": 2005,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Guitar Hero"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/guitar-hero/front.jpg",
+        "back": "covers/guitar-hero/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:23:08"
+      }
+    },
+    {
+      "id": "medal-of-honor-frontline",
+      "title": "Medal of Honor: Frontline",
+      "franchise": "Medal of Honor",
+      "platform": "PS2",
+      "year": 2002,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Medal of Honor Frontline"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/medal-of-honor-frontline/front.jpg",
+        "back": "covers/medal-of-honor-frontline/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:23:11"
+      }
+    },
+    {
+      "id": "okami",
+      "title": "Okami",
+      "franchise": "Okami",
+      "platform": "PS2",
+      "year": 2006,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Okami"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/okami/front.jpg",
+        "back": "covers/okami/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:23:15"
+      }
+    },
+    {
+      "id": "katamari-damacy",
+      "title": "Katamari Damacy",
+      "franchise": "Katamari",
+      "platform": "PS2",
+      "year": 2004,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "maybe",
+      "search": [
+        "Katamari Damacy"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/katamari-damacy/front.jpg",
+        "back": "covers/katamari-damacy/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:23:18"
+      }
+    },
+    {
+      "id": "skyrim",
+      "title": "The Elder Scrolls V: Skyrim",
+      "franchise": "The Elder Scrolls",
+      "platform": "PS3",
+      "year": 2011,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "The Elder Scrolls V Skyrim"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/skyrim/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:33:41",
+        "back": "covers/skyrim/back.jpg",
+        "backSource": "upload",
+        "sourceUrl": "upload"
+      }
+    },
+    {
+      "id": "dark-souls-3",
+      "title": "Dark Souls III",
+      "franchise": "Dark Souls",
+      "platform": "PS4",
+      "year": 2016,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Dark Souls III"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/dark-souls-3/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:34:22",
+        "back": "covers/dark-souls-3/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "elden-ring",
+      "title": "Elden Ring",
+      "franchise": "Elden Ring",
+      "platform": "PS4",
+      "year": 2022,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Elden Ring"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/elden-ring/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:34:57",
+        "back": "covers/elden-ring/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "demons-souls",
+      "title": "Demon's Souls",
+      "franchise": "Demon's Souls",
+      "platform": "PS3",
+      "year": 2009,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Demon's Souls"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/demons-souls/front.jpg",
+        "back": "covers/demons-souls/back.jpg",
+        "source": "steamgriddb",
+        "fetchedAt": "2026-12-03T00:40:14",
+        "sourceUrl": "https://cdn2.steamgriddb.com/grid/8cad9e508d26ad7e61d43c9582319c64.png",
+        "externalId": "37584",
+        "matchedTitle": "Demon's Souls"
+      }
+    },
+    {
+      "id": "the-witcher-3",
+      "title": "The Witcher 3: Wild Hunt",
+      "franchise": "The Witcher",
+      "platform": "PS4",
+      "year": 2015,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "The Witcher 3 Wild Hunt"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/the-witcher-3/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:54:31"
+      }
+    },
+    {
+      "id": "red-dead-redemption-2",
+      "title": "Red Dead Redemption 2",
+      "franchise": "Red Dead Redemption",
+      "platform": "PS4",
+      "year": 2018,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Red Dead Redemption 2"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/red-dead-redemption-2/front.jpg",
+        "back": "covers/red-dead-redemption-2/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:54:34"
+      }
+    },
+    {
+      "id": "red-dead-redemption",
+      "title": "Red Dead Redemption",
+      "franchise": "Red Dead Redemption",
+      "platform": "PS3",
+      "year": 2010,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Red Dead Redemption"
+      ],
+      "pick": true,
+      "note": "Alternate to RDR2",
+      "status": "ok",
+      "cover": {
+        "front": "covers/red-dead-redemption/front.jpg",
+        "back": "covers/red-dead-redemption/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:35:05"
+      }
+    },
+    {
+      "id": "the-last-of-us",
+      "title": "The Last of Us",
+      "franchise": "The Last of Us",
+      "platform": "PS4",
+      "year": 2014,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "The Last of Us Remastered"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/the-last-of-us/front.jpg",
+        "back": "covers/the-last-of-us/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:54:38"
+      }
+    },
+    {
+      "id": "uncharted-4",
+      "title": "Uncharted 4: A Thief's End",
+      "franchise": "Uncharted",
+      "platform": "PS4",
+      "year": 2016,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Uncharted 4 A Thief's End"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/uncharted-4/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:54:44"
+      }
+    },
+    {
+      "id": "horizon-zero-dawn",
+      "title": "Horizon Zero Dawn",
+      "franchise": "Horizon",
+      "platform": "PS4",
+      "year": 2017,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Horizon Zero Dawn"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/horizon-zero-dawn/front.jpg",
+        "back": "covers/horizon-zero-dawn/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:54:47"
+      }
+    },
+    {
+      "id": "spider-man-ps4",
+      "title": "Marvel's Spider-Man",
+      "franchise": "Spider-Man",
+      "platform": "PS4",
+      "year": 2018,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Marvel's Spider-Man"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/spider-man-ps4/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:54:53"
+      }
+    },
+    {
+      "id": "batman-arkham-knight",
+      "title": "Batman: Arkham Knight",
+      "franchise": "Batman Arkham",
+      "platform": "PS4",
+      "year": 2015,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Batman Arkham Knight"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/batman-arkham-knight/front.jpg",
+        "back": "covers/batman-arkham-knight/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:54:58"
+      }
+    },
+    {
+      "id": "assassins-creed-2",
+      "title": "Assassin's Creed II",
+      "franchise": "Assassin's Creed",
+      "platform": "PS3",
+      "year": 2009,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Assassin's Creed II"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/assassins-creed-2/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:36:39",
+        "back": "covers/assassins-creed-2/back.jpg",
+        "backSource": "upload",
+        "sourceUrl": "upload"
+      }
+    },
+    {
+      "id": "cod-black-ops-2",
+      "title": "Call of Duty: Black Ops II",
+      "franchise": "Call of Duty",
+      "platform": "PS3",
+      "year": 2012,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Call of Duty Black Ops II"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/cod-black-ops-2/front.jpg",
+        "back": "covers/cod-black-ops-2/back.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T00:52:59",
+        "sourceUrl": "upload",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "cod-mw2",
+      "title": "Call of Duty: Modern Warfare 2",
+      "franchise": "Call of Duty",
+      "platform": "PS3",
+      "year": 2009,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Call of Duty Modern Warfare 2"
+      ],
+      "pick": false,
+      "note": "Alternate to Black Ops II",
+      "status": "pending"
+    },
+    {
+      "id": "halo-3",
+      "title": "Halo 3",
+      "franchise": "Halo",
+      "platform": "XBOX360",
+      "year": 2007,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Halo 3"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/halo-3/front.jpg",
+        "back": "covers/halo-3/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:23:51"
+      }
+    },
+    {
+      "id": "gears-of-war-3",
+      "title": "Gears of War 3",
+      "franchise": "Gears of War",
+      "platform": "XBOX360",
+      "year": 2011,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Gears of War 3"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/gears-of-war-3/front.jpg",
+        "back": "covers/gears-of-war-3/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:23:54"
+      }
+    },
+    {
+      "id": "bioshock",
+      "title": "BioShock",
+      "franchise": "BioShock",
+      "platform": "PS3",
+      "year": 2007,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "BioShock"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/bioshock/front.jpg",
+        "back": "covers/bioshock/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:26:02"
+      }
+    },
+    {
+      "id": "borderlands",
+      "title": "Borderlands",
+      "franchise": "Borderlands",
+      "platform": "PS3",
+      "year": 2009,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Borderlands"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/borderlands/front.jpg",
+        "back": "covers/borderlands/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:26:09"
+      }
+    },
+    {
+      "id": "doom-2016",
+      "title": "DOOM (2016)",
+      "franchise": "DOOM",
+      "platform": "PS4",
+      "year": 2016,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "DOOM 2016"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/doom-2016/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:55:31"
+      }
+    },
+    {
+      "id": "mass-effect-2",
+      "title": "Mass Effect 2",
+      "franchise": "Mass Effect",
+      "platform": "XBOX360",
+      "year": 2010,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Mass Effect 2"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/mass-effect-2/front.jpg",
+        "back": "covers/mass-effect-2/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:26:11"
+      }
+    },
+    {
+      "id": "fallout-new-vegas",
+      "title": "Fallout: New Vegas",
+      "franchise": "Fallout",
+      "platform": "PS3",
+      "year": 2010,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Fallout New Vegas"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/fallout-new-vegas/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T00:57:16",
+        "sourceUrl": "upload"
+      }
+    },
+    {
+      "id": "age-of-empires-2",
+      "title": "Age of Empires II",
+      "franchise": "Age of Empires",
+      "platform": "PC",
+      "year": 1999,
+      "region": "wor",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Age of Empires II"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/age-of-empires-2/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:40:04"
+      }
+    },
+    {
+      "id": "street-fighter-4",
+      "title": "Street Fighter IV",
+      "franchise": "Street Fighter",
+      "platform": "PS3",
+      "year": 2009,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Street Fighter IV"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/street-fighter-4/front.jpg",
+        "back": "covers/street-fighter-4/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:26:27"
+      }
+    },
+    {
+      "id": "mario-kart-8-deluxe",
+      "title": "Mario Kart 8 Deluxe",
+      "franchise": "Mario Kart",
+      "platform": "SWITCH",
+      "year": 2017,
+      "region": "us",
+      "category": "nintendo",
+      "backExpected": "yes",
+      "search": [
+        "Mario Kart 8 Deluxe"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/mario-kart-8-deluxe/front.jpg",
+        "back": "covers/mario-kart-8-deluxe/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:39:26"
+      }
+    },
+    {
+      "id": "super-mario-odyssey",
+      "title": "Super Mario Odyssey",
+      "franchise": "Super Mario",
+      "platform": "SWITCH",
+      "year": 2017,
+      "region": "us",
+      "category": "nintendo",
+      "backExpected": "yes",
+      "search": [
+        "Super Mario Odyssey"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/super-mario-odyssey/front.jpg",
+        "back": "covers/super-mario-odyssey/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:39:30"
+      }
+    },
+    {
+      "id": "zelda-botw",
+      "title": "The Legend of Zelda: Breath of the Wild",
+      "franchise": "The Legend of Zelda",
+      "platform": "SWITCH",
+      "year": 2017,
+      "region": "us",
+      "category": "nintendo",
+      "backExpected": "yes",
+      "search": [
+        "The Legend of Zelda Breath of the Wild"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/zelda-botw/front.jpg",
+        "back": "covers/zelda-botw/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:39:33"
+      }
+    },
+    {
+      "id": "zelda-twilight-princess",
+      "title": "The Legend of Zelda: Twilight Princess",
+      "franchise": "The Legend of Zelda",
+      "platform": "GC",
+      "year": 2006,
+      "region": "us",
+      "category": "nintendo",
+      "backExpected": "yes",
+      "search": [
+        "The Legend of Zelda Twilight Princess"
+      ],
+      "pick": false,
+      "note": "Alternate to BOTW",
+      "status": "pending"
+    },
+    {
+      "id": "smash-ultimate",
+      "title": "Super Smash Bros. Ultimate",
+      "franchise": "Super Smash Bros.",
+      "platform": "SWITCH",
+      "year": 2018,
+      "region": "us",
+      "category": "nintendo",
+      "backExpected": "yes",
+      "search": [
+        "Super Smash Bros Ultimate"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/smash-ultimate/front.jpg",
+        "back": "covers/smash-ultimate/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:39:36"
+      }
+    },
+    {
+      "id": "animal-crossing-new-horizons",
+      "title": "Animal Crossing: New Horizons",
+      "franchise": "Animal Crossing",
+      "platform": "SWITCH",
+      "year": 2020,
+      "region": "us",
+      "category": "nintendo",
+      "backExpected": "yes",
+      "search": [
+        "Animal Crossing New Horizons"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/animal-crossing-new-horizons/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:39:42"
+      }
+    },
+    {
+      "id": "splatoon-3",
+      "title": "Splatoon 3",
+      "franchise": "Splatoon",
+      "platform": "SWITCH",
+      "year": 2022,
+      "region": "us",
+      "category": "nintendo",
+      "backExpected": "maybe",
+      "search": [
+        "Splatoon 3"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/splatoon-3/front.jpg",
+        "back": "covers/splatoon-3/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:39:45"
+      }
+    },
+    {
+      "id": "metroid-dread",
+      "title": "Metroid Dread",
+      "franchise": "Metroid",
+      "platform": "SWITCH",
+      "year": 2021,
+      "region": "us",
+      "category": "nintendo",
+      "backExpected": "yes",
+      "search": [
+        "Metroid Dread"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/metroid-dread/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:39:51"
+      }
+    },
+    {
+      "id": "sonic-generations",
+      "title": "Sonic Generations",
+      "franchise": "Sonic the Hedgehog",
+      "platform": "PS3",
+      "year": 2011,
+      "region": "us",
+      "category": "nintendo",
+      "backExpected": "yes",
+      "search": [
+        "Sonic Generations"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/sonic-generations/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:26:34"
+      }
+    },
+    {
+      "id": "world-of-warcraft",
+      "title": "World of Warcraft",
+      "franchise": "Warcraft",
+      "platform": "PC",
+      "year": 2004,
+      "region": "wor",
+      "category": "pc",
+      "backExpected": "yes",
+      "search": [
+        "World of Warcraft"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/world-of-warcraft/front.jpg",
+        "back": "covers/world-of-warcraft/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:40:08"
+      }
+    },
+    {
+      "id": "warcraft-3",
+      "title": "Warcraft III: Reign of Chaos",
+      "franchise": "Warcraft",
+      "platform": "PC",
+      "year": 2002,
+      "region": "wor",
+      "category": "pc",
+      "backExpected": "yes",
+      "search": [
+        "Warcraft III Reign of Chaos"
+      ],
+      "pick": false,
+      "note": "Alternate to WoW",
+      "status": "pending"
+    },
+    {
+      "id": "diablo-3",
+      "title": "Diablo III",
+      "franchise": "Diablo",
+      "platform": "PC",
+      "year": 2012,
+      "region": "wor",
+      "category": "pc",
+      "backExpected": "yes",
+      "search": [
+        "Diablo III"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/diablo-3/front.jpg",
+        "back": "covers/diablo-3/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:40:11"
+      }
+    },
+    {
+      "id": "half-life-2",
+      "title": "Half-Life 2",
+      "franchise": "Half-Life",
+      "platform": "PC",
+      "year": 2004,
+      "region": "wor",
+      "category": "pc",
+      "backExpected": "yes",
+      "search": [
+        "Half-Life 2"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/half-life-2/front.jpg",
+        "back": "covers/half-life-2/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:40:14"
+      }
+    },
+    {
+      "id": "portal-2",
+      "title": "Portal 2",
+      "franchise": "Portal",
+      "platform": "PC",
+      "year": 2011,
+      "region": "wor",
+      "category": "pc",
+      "backExpected": "yes",
+      "search": [
+        "Portal 2"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/portal-2/front.jpg",
+        "back": "covers/portal-2/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:40:16"
+      }
+    },
+    {
+      "id": "starcraft-2",
+      "title": "StarCraft II: Wings of Liberty",
+      "franchise": "StarCraft",
+      "platform": "PC",
+      "year": 2010,
+      "region": "wor",
+      "category": "pc",
+      "backExpected": "yes",
+      "search": [
+        "StarCraft II Wings of Liberty"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/starcraft-2/front.jpg",
+        "back": "covers/starcraft-2/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:40:19"
+      }
+    },
+    {
+      "id": "minecraft",
+      "title": "Minecraft",
+      "franchise": "Minecraft",
+      "platform": "PC",
+      "year": 2011,
+      "region": "wor",
+      "category": "pc",
+      "backExpected": "maybe",
+      "search": [
+        "Minecraft"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/minecraft/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:40:28"
+      }
+    },
+    {
+      "id": "hollow-knight",
+      "title": "Hollow Knight",
+      "franchise": "Hollow Knight",
+      "platform": "PS4",
+      "year": 2017,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "yes",
+      "search": [
+        "Hollow Knight"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/hollow-knight/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:57:01"
+      }
+    },
+    {
+      "id": "celeste",
+      "title": "Celeste",
+      "franchise": "Celeste",
+      "platform": "PS4",
+      "year": 2018,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "yes",
+      "search": [
+        "Celeste"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/celeste/front.jpg",
+        "back": "covers/celeste/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:57:05"
+      }
+    },
+    {
+      "id": "stardew-valley",
+      "title": "Stardew Valley",
+      "franchise": "Stardew Valley",
+      "platform": "PS4",
+      "year": 2016,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "yes",
+      "search": [
+        "Stardew Valley"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/stardew-valley/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:57:11"
+      }
+    },
+    {
+      "id": "undertale",
+      "title": "Undertale",
+      "franchise": "Undertale",
+      "platform": "PC",
+      "year": 2015,
+      "region": "wor",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "Undertale"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/undertale/front.jpg",
+        "back": "covers/undertale/back.jpg",
+        "source": "steamgriddb",
+        "fetchedAt": "2026-12-03T21:21:40",
+        "sourceUrl": "https://cdn2.steamgriddb.com/grid/f43a3dcc27b6dfa02b231e55a4b3f4f8.png",
+        "externalId": "8643",
+        "matchedTitle": "Undertale"
+      }
+    },
+    {
+      "id": "cuphead",
+      "title": "Cuphead",
+      "franchise": "Cuphead",
+      "platform": "PS4",
+      "year": 2017,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "yes",
+      "search": [
+        "Cuphead"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/cuphead/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:57:22"
+      }
+    },
+    {
+      "id": "hades",
+      "title": "Hades",
+      "franchise": "Hades",
+      "platform": "PS4",
+      "year": 2020,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "yes",
+      "search": [
+        "Hades"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/hades/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T18:57:28"
+      }
+    },
+    {
+      "id": "fnaf",
+      "title": "Five Nights at Freddy's",
+      "franchise": "Five Nights at Freddy's",
+      "platform": "PC",
+      "year": 2014,
+      "region": "wor",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "Five Nights at Freddy's"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/fnaf/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:40:38"
+      }
+    },
+    {
+      "id": "genshin-impact",
+      "title": "Genshin Impact",
+      "franchise": "Genshin Impact",
+      "platform": "PC",
+      "year": 2020,
+      "region": "wor",
+      "category": "fanart",
+      "backExpected": "no",
+      "search": [
+        "Genshin Impact"
+      ],
+      "pick": false,
+      "note": "Digital-only, no official box — fan art required",
+      "status": "fanart",
+      "cover": {
+        "front": "covers/genshin-impact/front.jpg",
+        "back": "covers/genshin-impact/back.jpg",
+        "source": "placeholder",
+        "fetchedAt": "2026-12-02T17:40:38"
+      }
+    },
+    {
+      "id": "league-of-legends",
+      "title": "League of Legends",
+      "franchise": "League of Legends",
+      "platform": "PC",
+      "year": 2009,
+      "region": "wor",
+      "category": "fanart",
+      "backExpected": "no",
+      "search": [
+        "League of Legends"
+      ],
+      "pick": false,
+      "note": "Digital-only, no official box — fan art required",
+      "status": "fanart",
+      "cover": {
+        "front": "covers/league-of-legends/front.jpg",
+        "back": "covers/league-of-legends/back.jpg",
+        "source": "placeholder",
+        "fetchedAt": "2026-12-02T17:40:38"
+      }
+    },
+    {
+      "id": "fortnite",
+      "title": "Fortnite",
+      "franchise": "Fortnite",
+      "platform": "PC",
+      "year": 2017,
+      "region": "wor",
+      "category": "fanart",
+      "backExpected": "no",
+      "search": [
+        "Fortnite"
+      ],
+      "pick": false,
+      "note": "Digital-only, no official box — fan art required",
+      "status": "fanart",
+      "cover": {
+        "front": "covers/fortnite/front.jpg",
+        "back": "covers/fortnite/back.jpg",
+        "source": "placeholder",
+        "fetchedAt": "2026-12-02T17:40:38"
+      }
+    },
+    {
+      "id": "csgo",
+      "title": "Counter-Strike: Global Offensive",
+      "franchise": "Counter-Strike",
+      "platform": "PC",
+      "year": 2012,
+      "region": "wor",
+      "category": "fanart",
+      "backExpected": "no",
+      "search": [
+        "Counter-Strike Global Offensive"
+      ],
+      "pick": false,
+      "note": "Digital-only, no official box — fan art required",
+      "status": "fanart",
+      "cover": {
+        "front": "covers/csgo/front.jpg",
+        "back": "covers/csgo/back.jpg",
+        "source": "placeholder",
+        "fetchedAt": "2026-12-02T17:40:38"
+      }
+    },
+    {
+      "id": "valorant",
+      "title": "VALORANT",
+      "franchise": "VALORANT",
+      "platform": "PC",
+      "year": 2020,
+      "region": "wor",
+      "category": "fanart",
+      "backExpected": "no",
+      "search": [
+        "VALORANT"
+      ],
+      "pick": false,
+      "note": "Digital-only, no official box — fan art required",
+      "status": "fanart",
+      "cover": {
+        "front": "covers/valorant/front.jpg",
+        "back": "covers/valorant/back.jpg",
+        "source": "placeholder",
+        "fetchedAt": "2026-12-02T17:40:38"
+      }
+    },
+    {
+      "id": "wow-classic",
+      "title": "World of Warcraft: Classic",
+      "franchise": "Warcraft",
+      "platform": "PC",
+      "year": 2019,
+      "region": "us",
+      "category": "pc",
+      "backExpected": "maybe",
+      "search": [
+        "World of Warcraft Classic"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/wow-classic/front.jpg",
+        "source": "steamgriddb",
+        "fetchedAt": "2026-12-03T00:43:56",
+        "sourceUrl": "https://cdn2.steamgriddb.com/grid/b5e01ec5c845b1588bc2614cb6acc34e.png",
+        "externalId": "5246530",
+        "matchedTitle": "World of Warcraft: Classic"
+      }
+    },
+    {
+      "id": "wotlk",
+      "title": "World of Warcraft: Wrath of the Lich King",
+      "franchise": "Warcraft",
+      "platform": "PC",
+      "year": 2008,
+      "region": "us",
+      "category": "pc",
+      "backExpected": "yes",
+      "search": [
+        "Wrath of the Lich King",
+        "WoW Wrath of the Lich King"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/wotlk/front.jpg",
+        "back": "covers/wotlk/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:40:50"
+      }
+    },
+    {
+      "id": "resident-evil-0",
+      "title": "Resident Evil 0",
+      "franchise": "Resident Evil",
+      "platform": "GC",
+      "year": 2002,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Resident Evil Zero"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/resident-evil-0/front.jpg",
+        "back": "covers/resident-evil-0/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T20:11:10"
+      }
+    },
+    {
+      "id": "re-village",
+      "title": "Resident Evil Village",
+      "franchise": "Resident Evil",
+      "platform": "PS5",
+      "year": 2021,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Resident Evil Village",
+        "Resident Evil 8"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/re-village/front.jpg",
+        "back": "covers/re-village/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T20:11:12"
+      }
+    },
+    {
+      "id": "bloodborne",
+      "title": "Bloodborne",
+      "franchise": "Bloodborne",
+      "platform": "PS4",
+      "year": 2015,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Bloodborne"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/bloodborne/front.jpg",
+        "back": "covers/bloodborne/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T20:11:13"
+      }
+    },
+    {
+      "id": "silent-hill",
+      "title": "Silent Hill",
+      "franchise": "Silent Hill",
+      "platform": "PS1",
+      "year": 1999,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Silent Hill"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/silent-hill/front.jpg",
+        "back": "covers/silent-hill/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T20:11:15"
+      }
+    },
+    {
+      "id": "cod-black-ops",
+      "title": "Call of Duty: Black Ops",
+      "franchise": "Call of Duty",
+      "platform": "PS3",
+      "year": 2010,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Call of Duty Black Ops"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/cod-black-ops/front.jpg",
+        "back": "covers/cod-black-ops/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:26:38"
+      }
+    },
+    {
+      "id": "the-last-of-us-2",
+      "title": "The Last of Us Part II",
+      "franchise": "The Last of Us",
+      "platform": "PS4",
+      "year": 2020,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "The Last of Us Part II"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/the-last-of-us-2/front.jpg",
+        "back": "covers/the-last-of-us-2/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T20:11:18"
+      }
+    },
+    {
+      "id": "guitar-hero-3",
+      "title": "Guitar Hero III: Legends of Rock",
+      "franchise": "Guitar Hero",
+      "platform": "PS2",
+      "year": 2007,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Guitar Hero III Legends of Rock"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/guitar-hero-3/front.jpg",
+        "back": "covers/guitar-hero-3/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:26:41"
+      }
+    },
+    {
+      "id": "terraria",
+      "title": "Terraria",
+      "franchise": "Terraria",
+      "platform": "PC",
+      "year": 2011,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "Terraria"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/terraria/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:24:23",
+        "sourceUrl": "https://cdn2.steamgriddb.com/grid/9bc661e8362657d8cbbe4bb41d17c7f3.png",
+        "externalId": "1226",
+        "matchedTitle": "Terraria",
+        "back": "covers/terraria/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "sackboy",
+      "title": "Sackboy: A Big Adventure",
+      "franchise": "LittleBigPlanet",
+      "platform": "PS5",
+      "year": 2020,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Sackboy A Big Adventure"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/sackboy/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T20:11:30",
+        "back": "covers/sackboy/back.jpg"
+      }
+    },
+    {
+      "id": "mgs1",
+      "title": "Metal Gear Solid",
+      "franchise": "Metal Gear",
+      "platform": "PS1",
+      "year": 1998,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "Metal Gear Solid"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/mgs1/front.jpg",
+        "back": "covers/mgs1/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T20:11:32"
+      }
+    },
+    {
+      "id": "portal",
+      "title": "Portal",
+      "franchise": "Portal",
+      "platform": "PC",
+      "year": 2007,
+      "region": "us",
+      "category": "pc",
+      "backExpected": "maybe",
+      "search": [
+        "Portal"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/portal/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:41:02"
+      }
+    },
+    {
+      "id": "lego-batman",
+      "title": "LEGO Batman: The Videogame",
+      "franchise": "LEGO Batman",
+      "platform": "PS2",
+      "year": 2008,
+      "region": "us",
+      "category": "nostalgia",
+      "backExpected": "yes",
+      "search": [
+        "LEGO Batman The Videogame"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/lego-batman/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:26:48"
+      }
+    },
+    {
+      "id": "dark-souls",
+      "title": "Dark Souls",
+      "franchise": "Dark Souls",
+      "platform": "PS3",
+      "year": 2011,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Dark Souls"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/dark-souls/front.jpg",
+        "back": "covers/dark-souls/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:26:51"
+      }
+    },
+    {
+      "id": "farcry-3",
+      "title": "Far Cry 3",
+      "franchise": "Far Cry",
+      "platform": "PS3",
+      "year": 2012,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Far Cry 3"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/farcry-3/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:26:57"
+      }
+    },
+    {
+      "id": "baldurs-gate-3",
+      "title": "Baldur's Gate 3",
+      "franchise": "Baldur's Gate",
+      "platform": "PS5",
+      "year": 2023,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Baldurs Gate 3"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/baldurs-gate-3/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:32:04",
+        "back": "covers/baldurs-gate-3/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "beyond-two-souls",
+      "title": "Beyond: Two Souls",
+      "franchise": "Quantic Dream",
+      "platform": "PS3",
+      "year": 2013,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Beyond Two Souls"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/beyond-two-souls/front.jpg",
+        "back": "covers/beyond-two-souls/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:27:00"
+      }
+    },
+    {
+      "id": "dead-space",
+      "title": "Dead Space",
+      "franchise": "Dead Space",
+      "platform": "PS3",
+      "year": 2008,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Dead Space"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/dead-space/front.jpg",
+        "back": "covers/dead-space/back.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:27:03"
+      }
+    },
+    {
+      "id": "omori",
+      "title": "OMORI",
+      "franchise": "OMORI",
+      "platform": "PC",
+      "year": 2020,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "OMORI"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/omori/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:04:11",
+        "sourceUrl": "upload",
+        "back": "covers/omori/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "sally-face",
+      "title": "Sally Face",
+      "franchise": "Sally Face",
+      "platform": "PC",
+      "year": 2016,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "Sally Face"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/sally-face/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:06:43",
+        "sourceUrl": "upload",
+        "back": "covers/sally-face/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "binding-of-isaac",
+      "title": "The Binding of Isaac",
+      "franchise": "The Binding of Isaac",
+      "platform": "PC",
+      "year": 2011,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "The Binding of Isaac"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/binding-of-isaac/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:15:27",
+        "sourceUrl": "upload",
+        "externalId": "1307",
+        "matchedTitle": "The Binding of Isaac",
+        "back": "covers/binding-of-isaac/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "blasphemous",
+      "title": "Blasphemous",
+      "franchise": "Blasphemous",
+      "platform": "PC",
+      "year": 2019,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "Blasphemous"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/blasphemous/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:17:08",
+        "sourceUrl": "upload",
+        "back": "covers/blasphemous/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "project-zomboid",
+      "title": "Project Zomboid",
+      "franchise": "Project Zomboid",
+      "platform": "PC",
+      "year": 2013,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "no",
+      "search": [
+        "Project Zomboid"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/project-zomboid/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:41:35"
+      }
+    },
+    {
+      "id": "doki-doki",
+      "title": "Doki Doki Literature Club",
+      "franchise": "Doki Doki",
+      "platform": "PC",
+      "year": 2017,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "Doki Doki Literature Club"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/doki-doki/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:11:17",
+        "sourceUrl": "upload",
+        "externalId": "21043",
+        "matchedTitle": "Doki Doki Literature Club",
+        "back": "covers/doki-doki/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "expedition-33",
+      "title": "Clair Obscur: Expedition 33",
+      "franchise": "Expedition 33",
+      "platform": "PS5",
+      "year": 2025,
+      "region": "us",
+      "category": "western",
+      "backExpected": "yes",
+      "search": [
+        "Clair Obscur Expedition 33"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/expedition-33/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-01T20:12:33"
+      }
+    },
+    {
+      "id": "hotline-miami",
+      "title": "Hotline Miami",
+      "franchise": "Hotline Miami",
+      "platform": "PC",
+      "year": 2012,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "Hotline Miami"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/hotline-miami/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:28:15",
+        "sourceUrl": "upload",
+        "back": "covers/hotline-miami/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "outer-wilds",
+      "title": "Outer Wilds",
+      "franchise": "Outer Wilds",
+      "platform": "PC",
+      "year": 2019,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "Outer Wilds"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/outer-wilds/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:41:55"
+      }
+    },
+    {
+      "id": "disco-elysium",
+      "title": "Disco Elysium",
+      "franchise": "Disco Elysium",
+      "platform": "PC",
+      "year": 2019,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "Disco Elysium"
+      ],
+      "pick": true,
+      "status": "partial",
+      "cover": {
+        "front": "covers/disco-elysium/front.jpg",
+        "source": "thegamesdb",
+        "fetchedAt": "2026-12-02T17:42:01"
+      }
+    },
+    {
+      "id": "little-nightmares",
+      "title": "Little Nightmares",
+      "franchise": "Little Nightmares",
+      "platform": "PC",
+      "year": 2017,
+      "region": "us",
+      "category": "indie",
+      "backExpected": "maybe",
+      "search": [
+        "Little Nightmares"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/little-nightmares/front.jpg",
+        "source": "upload",
+        "fetchedAt": "2026-12-03T21:02:58",
+        "sourceUrl": "upload",
+        "back": "covers/little-nightmares/back.jpg",
+        "backSource": "upload"
+      }
+    },
+    {
+      "id": "genji",
+      "title": "genji",
+      "franchise": "genji",
+      "platform": "PS2",
+      "year": 2026,
+      "region": "us",
+      "category": "western",
+      "backExpected": "maybe",
+      "search": [
+        "genji"
+      ],
+      "pick": true,
+      "status": "pending"
+    },
+    {
+      "id": "army-men",
+      "title": "Army Men",
+      "franchise": "Army Men",
+      "platform": "PS1",
+      "year": 1998,
+      "region": "us",
+      "category": "western",
+      "backExpected": "maybe",
+      "search": [
+        "Army Men"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/army-men/front.jpg",
+        "back": "covers/army-men/back.jpg",
+        "source": "thegamesdb",
+        "sourceUrl": "https://cdn.thegamesdb.net/images/original/boxart/front/9851-1.jpg",
+        "externalId": "9851",
+        "matchedTitle": "Army Men: World War - Land, Sea, Air",
+        "fetchedAt": "2026-12-02T22:49:13"
+      }
+    },
+    {
+      "id": "guitar-hero-iii-legends-of-rock",
+      "title": "Guitar Hero III: Legends of Rock",
+      "franchise": "Guitar Hero III",
+      "platform": "PS2",
+      "year": 2007,
+      "region": "us",
+      "category": "western",
+      "backExpected": "maybe",
+      "search": [
+        "Guitar Hero III: Legends of Rock"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/guitar-hero-iii-legends-of-rock/front.jpg",
+        "back": "covers/guitar-hero-iii-legends-of-rock/back.jpg",
+        "source": "thegamesdb",
+        "sourceUrl": "https://cdn.thegamesdb.net/images/original/boxart/front/7290-1.jpg",
+        "externalId": "7290",
+        "matchedTitle": "Guitar Hero III: Legends of Rock",
+        "fetchedAt": "2026-12-03T17:19:24"
+      }
+    },
+    {
+      "id": "mouthwashing",
+      "title": "Mouthwashing",
+      "franchise": "Mouthwashing",
+      "platform": "PS2",
+      "year": 2024,
+      "region": "us",
+      "category": "western",
+      "backExpected": "maybe",
+      "search": [
+        "Mouthwashing"
+      ],
+      "pick": true,
+      "status": "ok",
+      "cover": {
+        "front": "covers/mouthwashing/front.jpg",
+        "source": "steamgriddb",
+        "sourceUrl": "https://cdn2.steamgriddb.com/grid/20b9686ae90039dd7216f07c6bdd3211.png",
+        "externalId": "5426126",
+        "matchedTitle": "Mouthwashing",
+        "fetchedAt": "2026-12-04T16:49:59"
+      }
+    }
+  ]
+}

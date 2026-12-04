@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { getGames } from '../data/loader';
+import Studio from '../components/studio/Studio.tsx';
+
+// Curated shortlist of game covers (pick: true).
+const games = await getGames();
+---
+<Base title="Cover Studio · Llaveros de convención">
+  {/* client:only is mandatory: the viewers use window, RAF and WebGL. */}
+  <Studio client:only="react" games={games} />
+</Base>
