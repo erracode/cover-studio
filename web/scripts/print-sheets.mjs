@@ -79,12 +79,13 @@ const AUTO_SIZE_MAP = {
 const AUTO_ORDER = ['old', 'std', 'new']; // orden de aparicion de las secciones en el PDF
 
 // Fit automatico por seccion en modo "auto": el arte viene en ratio 0.800.
-//   - old (0.596): LLENAR COMPLETO (cover/fill) -> el arte ocupa todo el slot
-//     28x47 sin bandas; recorta ~25% de costados. Aprobado por el usuario: el
-//     llavero viejo (PS2/PS3/XBOX360) es 2.8x4.7 y el arte SIEMPRE debe llenarlo.
+//   - old (0.596): STRETCH -> llena el slot 28x47 COMPLETO sin recortar en
+//     horizontal; el arte se ve entero (logo/caratula completa) y solo se
+//     estira ~9% en vertical (imperceptible en acrilico). Decidido por el
+//     usuario: NUNCA recortar en horizontal; si sobra alto, se estira.
 //   - std (0.696): cercano al arte -> SMART (sin bandas, recorte minimo).
 // ⚠️ CONGELADO: std='smart' aprobado por el usuario (PS4/PS5/PC perfectos). NO tocar.
-const AUTO_FIT_MAP = { old: 'fill', std: 'smart', new: 'smart' };
+const AUTO_FIT_MAP = { old: 'stretch', std: 'smart', new: 'smart' };
 
 const GUTTER = 4;      // separacion entre piezas pegadas: cortas sobre la linea (mm)
 const PAGE_MARGIN = 0; // la grilla centrada deja los minimos de la hoja sola
