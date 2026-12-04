@@ -79,11 +79,12 @@ const AUTO_SIZE_MAP = {
 const AUTO_ORDER = ['old', 'std', 'new']; // orden de aparicion de las secciones en el PDF
 
 // Fit automatico por seccion en modo "auto": el arte viene en ratio 0.800.
-//   - old (0.596): mas angosto que el arte -> CONTAIN (arte completo, bandas
-//     arriba/abajo del color del borde) porque recortar ~25% corta las caras.
+//   - old (0.596): LLENAR COMPLETO (cover/fill) -> el arte ocupa todo el slot
+//     28x47 sin bandas; recorta ~25% de costados. Aprobado por el usuario: el
+//     llavero viejo (PS2/PS3/XBOX360) es 2.8x4.7 y el arte SIEMPRE debe llenarlo.
 //   - std (0.696): cercano al arte -> SMART (sin bandas, recorte minimo).
 // ⚠️ CONGELADO: std='smart' aprobado por el usuario (PS4/PS5/PC perfectos). NO tocar.
-const AUTO_FIT_MAP = { old: 'contain', std: 'smart', new: 'smart' };
+const AUTO_FIT_MAP = { old: 'fill', std: 'smart', new: 'smart' };
 
 const GUTTER = 4;      // separacion entre piezas pegadas: cortas sobre la linea (mm)
 const PAGE_MARGIN = 0; // la grilla centrada deja los minimos de la hoja sola
@@ -164,39 +165,26 @@ async function stripWhiteFrame(absPath) {
   const w = info.width, h = info.height, ch = info.channels;
 
   const rowAvg = (y) => { let s = 0; for (let x = 0; x < w; x++) { const i = (y * w + x) * ch; s += data[i] + data[i + 1] + data[i + 2]; } return s / (3 * w); };
-  const CAP = 0.16;
-  let top = 0; while (top < h * CAP && rowAvg(top) > 236) top++;
-  let bot = 0; while (bot < h * CAP && rowAvg(h - 1 - bot) > 236) bot++;
 
-  const hasVerticalBand = top / h >= 0.008 || bot / h >= 0.008;
-  const topPx = Math.round((top / h) * H);
-  const botPx = Math.round((bot / h) * H);
-  const newH = H - topPx - botPx;
-
-  // (a) franjas verticales
-  if (hasVerticalBand && newH > Math.round(H * 0.6)) {
-    const buffer = await sharp(oriented).extract({ left: 0, top: topPx, width: W, height: newH }).png().toBuffer();
-    return { buffer, width: W, height: newH };
-  }
-
-  // (b) lienzo flotante: gate por area real (trim de 4 lados).
+  // Gate por area real (trim de 4 lados): si el arte ocupa poco del lienzo,
+  // es una caratula "flotando" sobre blanco -> recortar bbox de 4 lados.
   let areaFrac = 1;
   try {
     const { info: ti } = await sharp(oriented).trim({ threshold: 30 }).toBuffer({ resolveWithObject: true });
     areaFrac = (ti.width * ti.height) / (W * H);
   } catch { /* no trim */ }
+
+  // (a) LIENZO FLOTANTE: arte chico sobre blanco en los 4 lados -> bbox completo.
   if (areaFrac < 0.72) {
     let l = 0, r = w - 1, t = 0, b = h - 1;
     while (l < r && rowColWhite(data, w, h, ch, 'col', l, isWhitePx)) l++;
     while (r > l && rowColWhite(data, w, h, ch, 'col', r, isWhitePx)) r--;
     while (t < b && rowColWhite(data, w, h, ch, 'row', t, isWhitePx)) t++;
     while (b > t && rowColWhite(data, w, h, ch, 'row', b, isWhitePx)) b--;
-    const bw = r - l + 1, bh = b - t + 1;
     if (l > 0 || r < w - 1 || t > 0 || b < h - 1) {
-      const scale = W / w;
-      const left = Math.round(l * scale);
+      const left = Math.round(l * (W / w));
       const topB = Math.round(t * (H / h));
-      const right = Math.round((w - 1 - r) * scale);
+      const right = Math.round((w - 1 - r) * (W / w));
       const botB = Math.round((h - 1 - b) * (H / h));
       const cw = W - left - right;
       const chh = H - topB - botB;
@@ -206,6 +194,20 @@ async function stripWhiteFrame(absPath) {
       }
     }
   }
+
+  // (b) FRANJA VERTICAL pegada arriba/abajo (cap 16%/lado, evita comerse arte claro).
+  const CAP = 0.16;
+  let top = 0; while (top < h * CAP && rowAvg(top) > 236) top++;
+  let bot = 0; while (bot < h * CAP && rowAvg(h - 1 - bot) > 236) bot++;
+  const hasVerticalBand = top / h >= 0.008 || bot / h >= 0.008;
+  const topPx = Math.round((top / h) * H);
+  const botPx = Math.round((bot / h) * H);
+  const newH = H - topPx - botPx;
+  if (hasVerticalBand && newH > Math.round(H * 0.6)) {
+    const buffer = await sharp(oriented).extract({ left: 0, top: topPx, width: W, height: newH }).png().toBuffer();
+    return { buffer, width: W, height: newH };
+  }
+
   return { buffer: oriented, width: W, height: H };
 }
 
