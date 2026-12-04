@@ -37,6 +37,7 @@ interface BulkRow {
   side: 'front' | 'back';
   status: BulkStatus;
   error?: string;
+  warning?: string;
 }
 
 const year = (g: SgdbGame) =>
@@ -57,6 +58,7 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
   const [loading, setLoading] = useState(false);
   const [applying, setApplying] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [uploading, setUploading] = useState<'front' | 'back' | null>(null);
   // How each grid is previewed inside the real 28:47 window: art (contain,
   // no crop) or fill (cover, crops sides). Mirrors the print modes.
@@ -173,7 +175,7 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
 
   // Upload a local file as the front (default) or the back of this game.
   const upload = async (file: File, side: 'front' | 'back') => {
-    setUploading(side); setError(null);
+    setUploading(side); setError(null); setNotice(null);
     try {
       const r = await fetch(
         `/api/cover/upload?gameId=${encodeURIComponent(game.id)}&side=${side}`,
@@ -181,6 +183,7 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
       );
       const d = await r.json();
       if (!d.ok) throw new Error(d.error || 'upload failed');
+      if (d.warning) setNotice(d.warning);
       if (side === 'back') onBackApplied?.(d.url);
       else onApplied(d.url);
     } catch (e: any) {
@@ -242,8 +245,8 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
     if (!ready.length || bulkBusy) return;
     setBulkBusy(true);
     setError(null);
-    setBulkRows((prev) => prev.map((r) =>
-      (r.gameId && r.status !== 'ok') ? { ...r, status: 'pending', error: undefined } : r));
+      setBulkRows((prev) => prev.map((r) =>
+        (r.gameId && r.status !== 'ok') ? { ...r, status: 'pending', error: undefined, warning: undefined } : r));
     try {
       const items = await Promise.all(ready.map(async (r) => ({
         gameId: r.gameId,
@@ -263,7 +266,7 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
         const i = ready.findIndex((x) => x.key === r.key);
         if (i === -1) return r;
         const rr = results[i];
-        if (rr?.ok) { ok++; return { ...r, status: 'ok', error: undefined }; }
+        if (rr?.ok) { ok++; return { ...r, status: 'ok', error: undefined, warning: rr?.warning || undefined }; }
         err++; return { ...r, status: 'err', error: rr?.error || 'error' };
       }));
       onBulkApplied?.({ ok, err });
@@ -359,6 +362,7 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
         </div>
 
         {error && <div className="cf-error">✕ {error}</div>}
+        {notice && !error && <div className="cf-notice">⚠ {notice}</div>}
 
         {/* Loading skeletons — flat pulse, no shimmer gradient (Nothing style). */}
         {loading && phase === 'search' && (
@@ -555,6 +559,9 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
                       {(r.status === 'err' && r.error) && (
                         <span className="cf-bulk-err">✕ {r.error}</span>
                       )}
+                      {(r.status === 'ok' && r.warning) && (
+                        <span className="cf-bulk-warn">⚠ {r.warning}</span>
+                      )}
                     </div>
                     <span className="cf-bulk-state data">
                       {r.status === 'ok' ? 'OK' :
@@ -639,6 +646,10 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
         .cf-error {
           margin: 0 16px 8px; padding: 8px 12px; font-size: 11px;
           border: 1px solid #7a2a2a; color: #ffb4b4; letter-spacing: .03em;
+        }
+        .cf-notice {
+          margin: 0 16px 8px; padding: 8px 12px; font-size: 11px;
+          border: 1px solid #7a6a2a; color: #ffe6a0; letter-spacing: .03em;
         }
 
         .cf-games { overflow-y: auto; padding: 0 16px 16px; display: flex; flex-direction: column; }
@@ -759,6 +770,7 @@ export default function CoverFixer({ game, onClose, onApplied, onBackApplied, on
         .cf-side-btn:disabled { opacity: .4; cursor: not-allowed; }
         .cf-side-btn:active:not(:disabled) { transform: scale(0.96); }
         .cf-bulk-err { font-size: 10px; color: #ffb4b4; letter-spacing: .02em; }
+        .cf-bulk-warn { font-size: 10px; color: #ffe6a0; letter-spacing: .02em; }
         .cf-bulk-state { font-size: 10px; letter-spacing: .08em; min-width: 28px; text-align: right; }
         .cf-bulk-row.is-ok .cf-bulk-state { color: #9fdf9f; }
         .cf-bulk-row.is-err .cf-bulk-state { color: #ffb4b4; }

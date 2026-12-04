@@ -50,6 +50,26 @@ function slugify(s) {
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
+/**
+ * Aviso de proporcion al subir una portada. El arte ideal es vertical (~0.80
+ * ancho/alto, como el llavero). Una imagen muy horizontal queda con bandas
+ * grandes arriba/abajo al normalizarla (contain sobre 750x938, sin recorte).
+ * NO bloquea la subida: solo devuelve un texto de advertencia (o null).
+ * @param {number|undefined} w @param {number|undefined} h
+ * @returns {string|null}
+ */
+function ratioWarning(w, h) {
+  if (!w || !h) return null;
+  const ratio = w / h; // <1 = vertical, >1 = horizontal
+  if (ratio < 0.55) {
+    return 'Imagen muy horizontal: va a quedar con bandas grandes arriba/abajo. Elegí una portada vertical.';
+  }
+  if (ratio < 0.70) {
+    return 'Imagen algo ancha: puede quedar con bandas laterales finas. Ideal una portada vertical (~0.8).';
+  }
+  return null;
+}
+
 /** Read + parse the manifest (web/src/data/games.json).
  * @param {string} ROOT */
 function readManifest(ROOT) {
@@ -220,8 +240,10 @@ function coverFixer() {
           if (buf.length > 25 * 1024 * 1024) throw bad('file too large (max 25MB)');
           const { default: sharp } = await import('sharp');
           // Validate it is actually decodable (rejects non-images early).
-          try { await sharp(buf).metadata(); }
+          let meta;
+          try { meta = await sharp(buf).metadata(); }
           catch { throw bad('esto no es una imagen vÃ¡lida (JPG/PNG)'); }
+          const ratioWarn = ratioWarning(meta?.width, meta?.height);
           const outDir = path.join(ROOT, 'public', 'covers', gameId);
           fs.mkdirSync(outDir, { recursive: true });
           const fileName = side === 'back' ? 'back.jpg' : 'front.jpg';
@@ -247,7 +269,7 @@ function coverFixer() {
           fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + '\n', 'utf8');
           fs.renameSync(tmp, manifestPath);
 
-          res.end(JSON.stringify({ ok: true, side, url: `/${`covers/${gameId}/${fileName}`}?t=${Date.now()}` }));
+          res.end(JSON.stringify({ ok: true, side, warning: ratioWarn, url: `/${`covers/${gameId}/${fileName}`}?t=${Date.now()}` }));
         } catch (e) {
           const err = /** @type {any} */ (e);
           res.statusCode = err && err.status === 400 ? 400 : 500;
@@ -315,8 +337,10 @@ function coverFixer() {
               const buf = Buffer.from(b64, 'base64');
               if (!buf.length) throw new Error('imagen vacía');
               if (buf.length > 25 * 1024 * 1024) throw new Error('archivo demasiado grande (máx 25MB)');
-              try { await sharp(buf).metadata(); }
+              let bmeta;
+              try { bmeta = await sharp(buf).metadata(); }
               catch { throw new Error('no es una imagen válida (JPG/PNG)'); }
+              const bRatioWarn = ratioWarning(bmeta?.width, bmeta?.height);
               const outDir = path.join(ROOT, 'public', 'covers', gameId);
               fs.mkdirSync(outDir, { recursive: true });
               const fileName = side === 'back' ? 'back.jpg' : 'front.jpg';
@@ -334,7 +358,7 @@ function coverFixer() {
               game.cover = cover;
               Object.keys(game.cover).forEach((k) => game.cover[k] === undefined && delete game.cover[k]);
               changed = true;
-              results.push({ gameId, side, ok: true, url: `/${`covers/${gameId}/${fileName}`}?t=${Date.now()}` });
+              results.push({ gameId, side, ok: true, warning: bRatioWarn, url: `/${`covers/${gameId}/${fileName}`}?t=${Date.now()}` });
             } catch (e) {
               results.push({ gameId, side, ok: false, error: String(e instanceof Error ? e.message : e) });
             }
