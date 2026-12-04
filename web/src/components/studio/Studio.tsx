@@ -68,7 +68,8 @@ export default function Studio({ games: seedGames }: Props) {
   //   smart   = INTELIGENTE: estira <5% imperceptible, recorta minimo, sin bandas.
   const [printFit, setPrintFit] = useState<'fill' | 'contain' | 'stretch' | 'poster' | 'art' | 'smart'>('fill');
   const FIT_LABEL: Record<string, string> = { fill: 'NORMAL', contain: 'AJUSTAR', stretch: 'ESTIRADO', poster: 'POSTER', art: 'ARTE', smart: 'INTELIGENTE' };
-  // Llavero físico: 'std' = 33x45 útil (3.3x4.5 real), 'new' = 32x46, 'old' = 28x47.
+  // Llavero físico: 'old' = 28x47 (PS2/PS3/Xbox), 'new' = 32x46 (PS4/PS5/Switch).
+  // 'std' es legacy (mismo tamaño que new) y ya no se ofrece en el dropdown.
   const [printSize, setPrintSize] = useState<'std' | 'new' | 'old' | 'auto'>('auto');
   const SIZE_LABEL: Record<string, string> = { auto: 'AUTO', std: '32×46', new: '32×46', old: '28×47' };
   // Local front overrides after a Cover Fixer apply (cache-busted URL per id).
@@ -366,22 +367,21 @@ export default function Studio({ games: seedGames }: Props) {
                 onValueChange={(v) => setPrintSize(v as 'std' | 'new' | 'old' | 'auto')}
               >
                 <DropdownMenuRadioItem value="auto">AUTO · separa por consola (recomendado)</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="std">Nuevo · 32×45 mm</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="new">Medio · 32×46 mm</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="old">Viejo · 28×47 mm</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="old">Viejo · 28×47 mm (PS2/PS3/Xbox)</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="new">Moderno · 32×46 mm (PS4/PS5/Switch)</DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
               <DropdownMenuSeparator />
-              <DropdownMenuLabel>Modo de impresión</DropdownMenuLabel>
+              <DropdownMenuLabel>Modo de impresión{printSize === 'auto' ? ' · AUTO decide solo' : ''}</DropdownMenuLabel>
               <DropdownMenuRadioGroup
-                value={printFit}
+                value={printSize === 'auto' ? 'auto-mode' : printFit}
                 onValueChange={(v) => setPrintFit(v as 'fill' | 'contain' | 'stretch' | 'poster' | 'art' | 'smart')}
               >
-                <DropdownMenuRadioItem value="smart">Inteligente · sin bandas, casi sin recorte</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="fill">Normal · llena, recorta mínimo</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="contain">Ajustar · arte completo en color</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="stretch">Estirado · llena deformando</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="poster">Poster limpio · sin labels</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="art">Arte completo · sin recorte (blanco)</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="smart" disabled={printSize === 'auto'}>Inteligente · sin bandas, casi sin recorte</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="fill" disabled={printSize === 'auto'}>Normal · llena, recorta mínimo</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="contain" disabled={printSize === 'auto'}>Ajustar · arte completo en color</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="stretch" disabled={printSize === 'auto'}>Estirado · llena deformando</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="poster" disabled={printSize === 'auto'}>Poster limpio · sin labels</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="art" disabled={printSize === 'auto'}>Arte completo · sin recorte (blanco)</DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem
@@ -389,7 +389,7 @@ export default function Studio({ games: seedGames }: Props) {
                 onSelect={() => doPrint()}
                 disabled={pickedCount === 0 || printing}
               >
-                ▸ Generar hoja · {SIZE_LABEL[printSize]} · {FIT_LABEL[printFit]}
+                ▸ Generar hoja · {printSize === 'auto' ? 'AUTO · por consola' : `${SIZE_LABEL[printSize]} · ${FIT_LABEL[printFit]}`}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
