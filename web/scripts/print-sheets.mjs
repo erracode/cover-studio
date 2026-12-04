@@ -60,6 +60,8 @@ const SIZES = {
   new: { w: 32, h: 46 },
   // Moderno REAL (medido): 3.2cm ancho x 4.6cm alto -> PS4/PS5 y resto.
   // Ratio 0.696. El arte viene en 0.800; cover recorta ~13% de ancho.
+  // ⚠️ CONGELADO: el usuario aprobo PS4/PS5/PC como PERFECTOS con 32x46 + smart.
+  // NO cambiar estas medidas ni el fit de std sin pedirle permiso.
   std: { w: 32, h: 46 },
 };
 const DEFAULT_SIZE = 'std';
@@ -80,6 +82,7 @@ const AUTO_ORDER = ['old', 'std', 'new']; // orden de aparicion de las secciones
 //   - old (0.596): mas angosto que el arte -> CONTAIN (arte completo, bandas
 //     arriba/abajo del color del borde) porque recortar ~25% corta las caras.
 //   - std (0.696): cercano al arte -> SMART (sin bandas, recorte minimo).
+// ⚠️ CONGELADO: std='smart' aprobado por el usuario (PS4/PS5/PC perfectos). NO tocar.
 const AUTO_FIT_MAP = { old: 'contain', std: 'smart', new: 'smart' };
 
 const GUTTER = 4;      // separacion entre piezas pegadas: cortas sobre la linea (mm)
